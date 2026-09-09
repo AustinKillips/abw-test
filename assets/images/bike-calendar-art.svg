@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-label="Bike illustration">
+  <rect width="800" height="700" fill="#000000"/>
+  <g transform="translate(20 20)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ffffff" stroke-width="26">
+      <path d="M158 178 L286 105 L388 232 L477 111 L612 198 L511 260 L312 250 L269 400 L165 280 L107 325 L80 433"/>
+      <path d="M288 117 L328 60 L485 145 L315 221 L288 117 Z"/>
+      <path d="M247 252 L408 266 L512 417 L390 419 L318 308 L247 252 Z"/>
+      <path d="M310 251 L433 110 L520 177"/>
+      <path d="M282 117 L249 83 L214 87"/>
+      <path d="M505 119 L569 74 L609 109"/>
+      <path d="M175 187 L102 282 L156 290"/>
+      <path d="M428 214 L631 184 L677 234"/>
+      <path d="M261 392 L208 434 L250 453"/>
+      <path d="M375 405 L430 454 L473 421"/>
+      <path d="M328 60 L260 30 L200 51"/>
+      <path d="M433 115 L481 52 L541 69"/>
+      <circle cx="238" cy="470" r="118"/>
+      <circle cx="560" cy="470" r="118"/>
+      <circle cx="533" cy="186" r="45"/>
+      <path d="M533 186 L510 260"/>
+      <path d="M533 186 L571 197"/>
+      <path d="M533 186 L551 138"/>
+      <path d="M533 186 L609 154"/>
+      <path d="M533 186 L483 141"/>
+      <path d="M533 186 L618 214"/>
+      <path d="M533 186 L571 246"/>
+      <path d="M533 186 L492 240"/>
+    </g>
+
+    <g stroke="#ff2aa3" stroke-width="16">
+      <path d="M158 178 L286 105 L388 232 L477 111 L612 198 L511 260 L312 250 L269 400 L165 280 L107 325 L80 433"/>
+      <path d="M288 117 L328 60 L485 145 L315 221 L288 117 Z"/>
+      <path d="M247 252 L408 266 L512 417 L390 419 L318 308 L247 252 Z"/>
+      <path d="M310 251 L433 110 L520 177"/>
+      <path d="M282 117 L249 83 L214 87"/>
+      <path d="M505 119 L569 74 L609 109"/>
+      <path d="M175 187 L102 282 L156 290"/>
+      <path d="M428 214 L631 184 L677 234"/>
+      <path d="M261 392 L208 434 L250 453"/>
+      <path d="M375 405 L430 454 L473 421"/>
+      <path d="M328 60 L260 30 L200 51"/>
+      <path d="M433 115 L481 52 L541 69"/>
+      <circle cx="238" cy="470" r="118"/>
+      <circle cx="560" cy="470" r="118"/>
+      <circle cx="533" cy="186" r="45"/>
+      <path d="M533 186 L510 260"/>
+      <path d="M533 186 L571 197"/>
+      <path d="M533 186 L551 138"/>
+      <path d="M533 186 L609 154"/>
+      <path d="M533 186 L483 141"/>
+      <path d="M533 186 L618 214"/>
+      <path d="M533 186 L571 246"/>
+      <path d="M533 186 L492 240"/>
+    </g>
+
+    <g stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M236 471 L214 432 L196 444"/>
+      <path d="M558 471 L591 433 L621 456"/>
+      <path d="M250 480 L190 508"/>
+      <path d="M576 478 L637 503"/>
+      <path d="M196 445 L220 470"/>
+      <path d="M607 455 L581 474"/>
+      <path d="M133 294 L91 321"/>
+      <path d="M133 294 L107 267"/>
+      <path d="M501 146 L463 124"/>
+      <path d="M511 143 L545 116"/>
+      <path d="M286 120 L261 86"/>
+      <path d="M260 81 L224 82"/>
+      <path d="M514 131 L542 74"/>
+      <path d="M357 256 L386 226"/>
+      <path d="M515 353 L550 332"/>
+    </g>
+  </g>
+</svg>
