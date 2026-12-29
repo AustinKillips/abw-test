@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>All Bikes Welcome</title>
-  <link rel="stylesheet" href="./assets/css/grit.css?v=20261229-14">
-  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261229-14">
+  <link rel="stylesheet" href="./assets/css/grit.css?v=20261229-16">
+  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261229-16">
 </head>
 <body class="site-contained home-template">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -14,7 +14,7 @@
       <div class="container">
         <a class="brand-mark" href="./" aria-label="All Bikes Welcome home">
           <img class="brand-mark__default" src="./assets/logos/logo-primary.svg?v=curves-1" alt="">
-          <img class="brand-mark__stamp" src="./assets/images/community-shop-stamp-cropped.png" alt="">
+          <img class="brand-mark__stamp" src="./assets/images/web/stamp.webp" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="./" aria-current="page">Home</a>
@@ -70,9 +70,10 @@
             <span class="intro-space">space</span>
           </h1>
         <h2 class="shop-heading">we are:</h2>
-        <p class="shop-live" role="status" aria-atomic="true" hidden></p>
+        <p class="shop-live" role="status" aria-atomic="true">Shop hours</p>
         <div class="hero-photo hero-photo-large">
-          <video class="hero-video" muted loop playsinline aria-hidden="true" poster="./assets/images/abw-header-poster.jpg">
+          <video class="hero-video" preload="none" muted loop playsinline aria-hidden="true" poster="./assets/images/abw-header-poster.jpg">
+            <source media="(max-width:620px)" src="./assets/images/web/header-mobile.mp4" type="video/mp4">
             <source src="./assets/images/abw-header-latest.mp4" type="video/mp4">
           </video>
         </div>
@@ -101,18 +102,6 @@
       </div>
 
       <div class="template-center">
-        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-          <defs>
-            <!-- Match the Programming photo's ink and paper to Community Rides and Used Bikes. -->
-            <filter id="programming-ink" color-interpolation-filters="sRGB">
-              <feComponentTransfer>
-                <feFuncR type="linear" slope="1.31507" intercept=".015"/>
-                <feFuncG type="linear" slope="1.30114" intercept=".02542"/>
-                <feFuncB type="linear" slope="1.42857" intercept="-.07003"/>
-              </feComponentTransfer>
-            </filter>
-          </defs>
-        </svg>
         <h1 class="menu-title">services:</h1>
         <div class="service-mosaic" role="group" aria-label="Bike shop services">
           <h1 class="desktop-intro">
@@ -150,7 +139,7 @@
           <div class="mosaic-row mosaic-row--workshops">
             <div class="mosaic-card mosaic-card--programming">
               <h2 class="mosaic-title">Programming</h2>
-              <div class="mosaic-panel"><img src="./assets/images/programs%20header%20image.png" alt=""><a href="./programs/"><span>Explore programs</span></a></div>
+              <div class="mosaic-panel"><img src="./assets/images/web/programming.webp" alt=""><a href="./programs/"><span>Explore programs</span></a></div>
             </div>
             <div class="mosaic-card mosaic-card--clinics">
               <h2 class="mosaic-title">Clinics</h2>
@@ -207,7 +196,7 @@
     </div>
   </footer>
   <script src="./assets/js/shop-hours.js?v=20261228-15" defer></script>
-  <script src="./assets/js/nav.js?v=20261228-16" defer></script>
+  <script src="./assets/js/nav.js?v=20261229-15" defer></script>
   <script src="./assets/js/newsletter.js?v=20261229-11" defer></script>
   <script src="./assets/js/grit-fest.js" defer></script>
   <script src="./assets/js/home-events.js?v=20261228-35" defer></script>

@@ -104,7 +104,23 @@ document.addEventListener('DOMContentLoaded', function(){
       toggle.textContent = video.paused ? 'Play video' : 'Pause video';
     }
     function play(){ video.play().catch(syncPlayback); }
-    toggle.addEventListener('click', function(){ if (video.paused) play(); else video.pause(); });
+    var wantsPlayback = !motion.matches && !navigator.connection?.saveData;
+    var visible = !('IntersectionObserver' in window);
+    function updatePlayback(){
+      if (visible && !document.hidden && wantsPlayback) play();
+      else video.pause();
+    }
+    toggle.addEventListener('click', function(){
+      wantsPlayback = video.paused;
+      updatePlayback();
+    });
+    if (!visible) {
+      new IntersectionObserver(function(entries){
+        visible = entries[entries.length - 1].isIntersecting;
+        updatePlayback();
+      }).observe(video);
+    }
+    document.addEventListener('visibilitychange', updatePlayback);
     var mobileHero = video.closest('.home-template .template-left .hero-photo');
     if (mobileHero) {
       mobileHero.addEventListener('click', function(event){
@@ -115,9 +131,9 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     video.addEventListener('play', syncPlayback);
     video.addEventListener('pause', syncPlayback);
-    motion.addEventListener('change', function(){ if (motion.matches) video.pause(); });
+    motion.addEventListener('change', function(){ if (motion.matches) { wantsPlayback = false; video.pause(); } });
     syncPlayback();
-    if (!motion.matches) play();
+    updatePlayback();
     setHeroPlaybackRate();
     video.addEventListener('loadedmetadata', setHeroPlaybackRate);
     video.addEventListener('play', setHeroPlaybackRate);

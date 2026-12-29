@@ -88,7 +88,6 @@ body.service-refresh main#main.service-page { padding: 0; }
 
 
 .photo-banner, .page-heading { --service-font: "GT America Preview", Arial, sans-serif; }
-.photo-banner > img, .programs-banner > img { filter:url("#service-palette"); }
 .service-content .service-banner > img, .photo-banner > img { opacity:.95; }
 .photo-banner > img { object-position:center 42%; }
 .programs-banner > img { object-fit:fill; }

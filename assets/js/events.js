@@ -8,6 +8,7 @@
     'July','August','September','October','November','December'
   ];
   var dayNames = ['mon','tues','wed','thurs','fri','sat','sun'];
+  var calendarPanel = calendar && calendar.closest('details');
   var visibleEvents = [];
   var allEvents = [];
   var activeFilter = "all";
@@ -209,7 +210,7 @@
     visibleEvents = allEvents.filter(function(event){return matchesCategory(event, activeFilter);});
     var upcoming = visibleEvents.filter(isUpcoming);
     renderList(upcoming);
-    renderCalendar(visibleEvents, visibleMonth);
+    if (!calendarPanel || calendarPanel.open) renderCalendar(visibleEvents, visibleMonth);
     var status = document.querySelector('[data-filter-status]');
     if (status) status.textContent = upcoming.length + (upcoming.length === 1 ? ' event' : ' events') + ' shown';
   }
@@ -324,6 +325,10 @@
   }
 
 
+  // Build the month grid only when the native disclosure is visible.
+  if (calendarPanel) calendarPanel.addEventListener('toggle', function(){
+    if (calendarPanel.open) renderCalendar(visibleEvents, visibleMonth);
+  });
   if (calendar) {
     calendar.addEventListener('click', function(event){
       var control = event.target.closest('[data-calendar-prev], [data-calendar-next]');

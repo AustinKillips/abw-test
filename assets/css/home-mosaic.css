@@ -140,6 +140,7 @@ body.home-template .shop-live {
   .shop-hours { display: contents; }
   body.home-template .shop-live {
     grid-area: status;
+    min-height:calc(8.25cqw + 40px);
     position: relative;
     z-index: 1;
     margin-top: 0;
@@ -202,7 +203,6 @@ body.home-template .shop-live {
   .hours-toggle[aria-expanded="false"] > div:last-child { font-size:19.25cqw; transform: rotate(-5deg); }
   .hours-toggle[aria-expanded="true"] { color: transparent; }
   body.home-template main .hero-photo-large {
-    opacity: .9;
     margin-block: 0 1px;
     align-self: stretch;
     height: auto;
@@ -212,6 +212,8 @@ body.home-template .shop-live {
     aspect-ratio: auto;
     border-bottom: 1px dashed #111;
   }
+  /* Tint the static dot screen instead of compositing the whole video group. */
+  body.home-template main .hero-photo-large::after { background-color:rgb(255 255 255 / .1); }
   /* Keep both embedded wordmarks inside the portrait crop. */
   .hero-photo-large .hero-video {
     height: auto;
@@ -258,7 +260,6 @@ body.home-template .shop-live {
 .mosaic-panel { min-height: 0; overflow: hidden; background: white; }
 .mosaic-panel img { display: block; width: 100%; object-fit: cover; }
 .mosaic-card--open img, .mosaic-card--clinics img { object-fit: contain; }
-.mosaic-card--programming .mosaic-panel img { filter: url("#programming-ink"); }
 .mosaic-panel a {
   position: absolute;
   inset: 0;
