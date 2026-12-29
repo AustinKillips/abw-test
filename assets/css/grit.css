@@ -572,15 +572,12 @@ h2 .hand-set-letter:last-child {
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-    transform:translateY(-8px) scale(.98);
-    transition:opacity .2s ease, transform .2s ease, visibility .2s ease;
     overflow-y:auto;
   }
   .nav-links.show{
     opacity:1;
     visibility:visible;
     pointer-events:auto;
-    transform:translateY(0) scale(1);
   }
   .nav-links a{
     font-size:clamp(1.4rem,6vw,2.25rem);
@@ -2870,8 +2867,10 @@ body.site-contained .template-logo-stack span:nth-child(6){color:#5bd793}
 body.site-contained .template-grit,body.site-contained .template-newsletter{display:block;border-top:2px solid #111;padding:13px 0;color:#111;text-decoration:none;font:800 32px/.82 "GT America Preview",Arial,sans-serif;letter-spacing:-.08em}
 body.site-contained .template-grit{transform:rotate(-4deg);text-shadow:3px 3px #fb5da4}
 body.site-contained .template-newsletter{margin-top:17px;text-align:left;background:linear-gradient(#fff225,#fff225) 50% 70% / 75% 55% no-repeat}
+.pending-social{appearance:none;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;text-transform:uppercase}
+.pending-social > span:nth-child(2){font-size:.86em;white-space:nowrap;background:#fff225}
 body.site-contained .template-socials{border-top:2px solid #111;padding:11px 0;display:grid}
-body.site-contained .template-socials a{color:#111;text-decoration:none;font:400 14px/1.2 "GT America Preview",Arial,sans-serif}
+body.site-contained .template-socials :is(a,button){color:#111;text-decoration:none;font:400 14px/1.2 "GT America Preview",Arial,sans-serif}
 body.site-contained .template-socials a:hover{text-decoration:underline}
 
 body.home-template .site-footer{max-width:1000px;margin:0 auto}
@@ -3317,7 +3316,7 @@ body.site-contained .template-events a time{margin-top:4px;font-size:18px;overfl
   body.site-contained .template-events{padding-top:0}
   body.site-contained .template-right .template-newsletter{margin-top:0;border:0}
   body.site-contained .template-right .template-grit{border-top:0}
-  body.site-contained .template-right .template-socials a{font-size:20px;color:#555}
+  body.site-contained .template-right .template-socials :is(a,button){font-size:20px;color:#555}
   body.home-template .home-rail{display:flex;flex-direction:column;min-width:0}
   body.home-template .home-rail .template-right{display:contents}
   body.home-template .home-rail .template-grit{border-top:2px solid #111;margin-top:16px}
@@ -3401,6 +3400,8 @@ body.home-template .mobile-medley,body.home-template .mobile-shop-links,body.hom
     color:#555;font:400 clamp(14px,4vw,18px)/2 "GT America Preview",Arial,sans-serif;
     text-transform:uppercase;
   }
+  body.home-template .template-right .template-socials button.pending-social{ text-decoration:none; }
+  .pending-social > span:nth-child(2){font-size:1.05em}
   body.home-template main .hero-photo-large{
     grid-area:video;
     margin-top:0;
@@ -3581,7 +3582,7 @@ body.site-contained .hero-photo .motion-toggle{
 }
 
 body.home-template .template-manifesto,
-body.home-template .template-socials a,
+body.home-template .template-socials :is(a,button),
 body.site-contained .template-events a span,
 body.site-contained .home-footer-info p{color:#555}
 @media(min-width:1000px){
@@ -3654,8 +3655,8 @@ body.site-contained .shop-nav > .container{border-color:#000}
     grid-template-columns:minmax(0,1fr);
     justify-items:center;
   }
-  body.home-template .template-left .template-socials a{font-size:25px}
-  body.home-template .template-manifesto{margin-left:-16px;padding-top:5px;margin-bottom:-5px}
+  body.home-template .template-left .template-socials :is(a,button){font-size:25px}
+  body.home-template .template-manifesto{margin-left:-16px;padding-top:8px;margin-bottom:-5px}
 }
 @media(max-width:620px){
   body.home-template .template-right .template-store img{height:45.58px;object-fit:contain}
@@ -3995,8 +3996,18 @@ body.site-contained:not(.events-refresh) main#main h1:not(.sr-only,.mobile-intro
     translate: -50% -50%;
   }
 @media(max-width:620px){
-  .home-template .home-rail .fest-mark{margin-top:5px}
-  .home-template .home-rail .fest-mark b+b{margin-left:-19px}
+  .home-template .home-rail .fest-mark{margin-top:5px;--fest-offset:-19px}
+  .template-events__festival:is(:hover,:focus-visible) .fest-mark {box-shadow:none}
+  .home-template .home-rail .fest-mark b+b{margin-left:var(--fest-offset)}
+  /* Span both words, ending at the actual edge of FEST. */
+  .home-rail .template-events__festival:is(:hover,:focus-visible) .fest-mark b+b::after {
+    content:"";
+    position:absolute;
+    inset:auto 0 0 calc(-50cqw - var(--fest-offset));
+    border-bottom:2px solid currentColor;
+    transform-origin:right;
+    transform:rotate(2deg);
+  }
   body.home-template .home-rail .template-events a.template-events__festival :is(time,small){display:inline-block;margin-block:0;vertical-align:baseline}
   body.home-template .template-events__festival small{margin-left:.5em}
   .home-template .upcoming-mark,.fest-mark,.home-template .fest-mark{width:min(100%,238px)}

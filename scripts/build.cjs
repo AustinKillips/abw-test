@@ -5,8 +5,9 @@ const output = path.join(root, 'dist');
 // dist is generated output; rebuild it so removed artwork cannot ship accidentally.
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
-const routes = ['index.html', 'about/index.html', 'bike-shop/index.html', 'events/index.html', 'grit-fest/index.html', 'programs/index.html', 'store/index.html'];
-const queue = [...routes, 'assets/data/events.json'];
+const routes = ['index.html', 'about/index.html', 'bike-shop/index.html', 'events/index.html', 'grit-fest/index.html', 'programs/index.html', 'store/index.html', 'volunteer/index.html'];
+// The social preview uses an absolute URL, outside the relative asset scan.
+const queue = [...routes, 'assets/data/events.json', 'assets/logos/abw-share.png'];
 const visited = new Set();
 const missing = new Set();
 while (queue.length) {

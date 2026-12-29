@@ -64,6 +64,30 @@ document.addEventListener('DOMContentLoaded', function(){
 
   applyHandSetHeadings();
 
+  document.querySelectorAll('.pending-social').forEach(function(button){
+    const [label, notice] = button.children;
+    let reset;
+    function showNotice(){
+      clearTimeout(reset);
+      label.hidden = true;
+      notice.hidden = false;
+    }
+    function restoreLabel(){
+      notice.hidden = true;
+      label.hidden = false;
+    }
+    button.addEventListener('pointerenter', function(event){
+      if (event.pointerType === 'mouse') showNotice();
+    });
+    button.addEventListener('pointerleave', function(event){
+      if (event.pointerType === 'mouse') restoreLabel();
+    });
+    button.addEventListener('click', function(){
+      showNotice();
+      reset = setTimeout(restoreLabel, 3000);
+    });
+  });
+
   function normalizePath(path){
     if (!path || path === '/') return '/';
     return path.replace(/\/index\.html$/, '/').replace(/\/$/, '') + '/';
@@ -107,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var wantsPlayback = !motion.matches && !navigator.connection?.saveData;
     var visible = !('IntersectionObserver' in window);
     function updatePlayback(){
-      if (visible && !document.hidden && wantsPlayback) play();
+      if (visible && !document.hidden && !document.body.classList.contains('mobile-menu-open') && wantsPlayback) play();
       else video.pause();
     }
     toggle.addEventListener('click', function(){
@@ -121,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function(){
       }).observe(video);
     }
     document.addEventListener('visibilitychange', updatePlayback);
+    document.addEventListener('menuvisibilitychange', updatePlayback);
     var mobileHero = video.closest('.home-template .template-left .hero-photo');
     if (mobileHero) {
       mobileHero.addEventListener('click', function(event){
@@ -181,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function(){
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('mobile-menu-open', open);
+      if (wasOpen !== open) document.dispatchEvent(new Event('menuvisibilitychange'));
       if (nav) nav.classList.toggle('show', open);
       document.querySelectorAll('body > main, body > footer, .hero-photo, .shop-nav .brand-mark, .shop-nav .utility-actions > a, .skip-link').forEach(function(item){
         item.inert = open;
