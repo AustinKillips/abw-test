@@ -483,7 +483,7 @@ h2 .hand-set-letter:last-child {
 .event-card__meta dt{font-family:'Crimson Pro Variable','Crimson Pro',Georgia,serif;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .event-card__meta dd{margin:0;font-size:1rem;line-height:1.35}
 .upcoming-events{padding-top:0}
-.event-empty{padding:1.25rem;background:#fff;border:2px solid var(--line);font-size:1.2rem}
+.event-empty{padding:1.25rem;background:#fff;border:0;font-family:"GT America Preview",Arial,sans-serif;font-size:1.2rem}
 .editor-page{background:#f8f3e8}
 .editor-header{background:#fff;border-bottom:3px solid var(--line)}
 .editor-header__inner{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center}
@@ -3485,15 +3485,35 @@ body.store-refresh .store-page{padding:0 0 4rem;background:transparent}
   src:local("GTAmericaTrial-ExpBl"),local("GTAmerica-ExpandedBlack");
   font-weight:900;
 }
-body.store-refresh .store-coming-soon{
-  opacity:.3;
-  display:block;
-  width:min(100%,320px);
-  height:auto;
-  margin:0 auto;
-  font-family:"GT America Expanded Black","Arial Black",Arial,sans-serif;
-  font-weight:900;
-  mix-blend-mode:multiply;
+@media(min-width:801px){
+  body.store-refresh main#main.store-page>.page-greeting h1{
+    text-align:left;
+    margin-top:.2em;
+    padding:0;
+  }
+}
+  .store-announcement{
+    display:grid;
+    place-items:center;
+    min-height:1.9em;
+    padding:0;
+    border:0;
+    background:none;
+    color:#111;
+    cursor:pointer;
+    margin:48px auto 0;
+    text-align:center;
+    text-transform:uppercase;
+    font:800 clamp(88px,12vw,140px)/.95 "GT America Preview",Arial,sans-serif;
+    letter-spacing:-.055em;
+    opacity:.8;
+  }
+  .store-announcement > [hidden]{display:none}
+  .store-announcement .coming-text{transform:scaleX(.68)}
+  .store-announcement .sidebar-smile{margin:auto;text-transform:none;scale:1.8}
+@media(max-width:800px){
+  .store-announcement{width:100%;min-height:240px;font-size:min(19vw,120px);margin-top:24px}
+  .store-announcement .sidebar-smile{scale:1.55}
 }
 @media(max-width:700px){
  body.bike-shop-refresh .shop-layout{grid-template-columns:minmax(0,1fr);gap:2rem}
@@ -4650,14 +4670,14 @@ body.home-template .mobile-medley,body.home-template .mobile-shop-links,body.hom
       "status video"
       "address video"
       "hours video"
-      "menu video"
+      "menu menu"
       "services services"
       "events events"
       "links links"
       "slogan slogan";
     isolation:isolate;
     overflow-x:clip;
-    grid-template-rows:34cqw auto auto minmax(43.5cqw,auto) auto;
+    grid-template-rows:calc(34cqw + 10px) auto auto minmax(43.5cqw,auto) auto;
     padding:0 0 16px;
     gap:0;
   }
@@ -4667,14 +4687,6 @@ body.home-template .mobile-medley,body.home-template .mobile-shop-links,body.hom
   body.site-contained .shop-nav { border-bottom: 0; }
   body.site-contained > main#main { border-block:0; }
   body.store-refresh main#main { container-type:inline-size; overflow:clip; }
-  body.store-refresh .store-coming-soon text { transform-origin:center; transform:scaleX(.965); }
-  body.store-refresh .store-coming-soon {
-    width:125.36cqw;
-    max-width:none;
-    height:129.185cqw;
-    margin:-22px -19.27cqw -48px;
-    opacity:.5;
-  }
   body.site-contained > main#main + footer.site-footer { border-top:1px dashed #111; }
   body.home-template .template-left{display:contents}
   body.home-template .template-intro{grid-area:intro;min-height:0;padding:3.4cqw}
@@ -4725,7 +4737,7 @@ body.home-template .mobile-medley,body.home-template .mobile-shop-links,body.hom
     justify-content:space-evenly;
     gap:2%;
     margin:20px 16px;
-    padding:9px 2%;
+    padding:5px 2%;
     border:0;
     --grit-size:100px;
     --newsletter-size:90px;
@@ -4751,7 +4763,7 @@ body.home-template .mobile-medley,body.home-template .mobile-shop-links,body.hom
   }
   body.home-template .template-events{
     grid-area:events;
-    margin:-10px 16px 0;
+    margin:15px 16px 0;
     padding-top:0;
     grid-template-columns:1fr;
   }
@@ -4815,6 +4827,17 @@ body.home-template button.template-newsletter[hidden]{display:none}
   font:inherit;
   background:white;
   color:#111;
+}
+#newsletter-error{
+  background:#fff225;
+  color:#111;
+  border:1px solid currentColor;
+  padding:8px;
+  font:400 15px/1.3 "GT America Preview",Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+@media(min-width:621px){
+  .template-left #newsletter-error{margin-inline:-16px;border-inline:0}
 }
 #newsletter-signup button{cursor:pointer}
 #newsletter-signup button[type=submit]{background:#fff225}
@@ -4972,7 +4995,27 @@ body.site-contained .template-events .template-events__festival img{
 @media(max-width:620px){
   #community-stand .program-fold-panel .feature-text{margin:-27px 0 0 -4px}
 }
-body.site-contained #community-stand .text-hours{
+.programs-page .feature-visual-stand { container-type:inline-size; }
+.programs-page .feature-visual-stand .text-hours strong{
+    font-size:min(19.1cqw - 9.8px,58.5px);
+    letter-spacing:-.005em;
+    margin-block:max(-15px,-4.2cqw) max(-5px,-1.4cqw);
+    opacity:.75;
+    font-family:"GT America Preview",Arial,sans-serif;
+    display:block;
+    max-width:18ch;
+    white-space:normal;
+    text-wrap:balance;
+}
+@media(max-width:800px){
+  .programs-page .feature-visual-stand .text-hours strong{
+    font-size:min(11cqw,36px);
+    margin-block:-.2em -.08em;
+  }
+}
+body.site-contained .programs-page .feature-visual-stand .text-hours{
+    text-decoration:none;
+    color:#111;
     opacity:1;
     position:absolute;
     inset:auto auto 12px 12px;
@@ -4980,6 +5023,12 @@ body.site-contained #community-stand .text-hours{
     margin:0;
     max-width:calc(100% - 24px);
     box-sizing:border-box;
+}
+
+@media(max-width:800px){
+  body.site-contained .programs-page .feature-visual-stand .text-hours{
+    inset:auto 0 0 auto;
+  }
 }
 
 .template-events__festival picture{display:block;width:fit-content;max-width:100%}
@@ -5019,7 +5068,7 @@ body.home-template .menu-title{white-space:nowrap;text-transform:none}
 @media(max-width:620px){
   #community-stand .feature-text p{padding-left:0}
   body.store-refresh main#main.store-page>.page-greeting{container-type:inline-size}
-  body.site-contained.store-refresh main#main.store-page>.page-greeting h1{font-size:13.4cqw;margin-top:-1px;line-height:1;border-bottom:1px dashed #111}
+  body.site-contained.store-refresh main#main.store-page>.page-greeting h1{font-size:16.815cqw;padding-bottom:.59px;margin-top:-1px;line-height:1;border-bottom:1px dashed #111}
 }
 
 @media(min-width:801px){
@@ -5131,4 +5180,118 @@ body.site-contained:not(.events-refresh) main#main h1:not(.sr-only,.mobile-intro
   body.site-contained .shop-nav #primary-nav > .nav-item > a { font-size: min(2vw, 18px); }
   body.site-contained .utility-actions { gap: 8px; }
   body.site-contained .utility-actions .donate-link { min-width: 9vw; padding-inline: 8px; font-size: min(1.8vw, 16px); }
+}
+
+@font-face {
+  font-family: Libertario;
+  src: url("../fonts/Libertario.otf") format("opentype");
+  font-display: swap;
+}
+/* Live lettering scales with its own box in the sidebar and homepage rail. */
+.upcoming-mark,.fest-mark,.newsletter-mark {
+  display:block;
+  position:relative;
+  container-type:inline-size;
+  color:#111;
+  opacity:.8;
+  text-transform:none;
+  font-family:"GT America Preview",Arial,sans-serif;
+}
+.upcoming-mark {
+  width:min(100%,145px);
+  aspect-ratio:1235/727;
+  background:linear-gradient(rgb(85 202 134 / .7),rgb(85 202 134 / .7)) center 69% / 92% 64% no-repeat;
+}
+.home-template .upcoming-mark {width:100%}
+.upcoming-mark b,.newsletter-mark b,.fest-mark b {
+  position:absolute;
+  display:block;
+  left:0;
+  line-height:1;
+  letter-spacing:0;
+  transform-origin:left top;
+  font-weight:700;
+}
+.upcoming-mark b:first-child {top:-6%;font-size:41cqw;transform:scaleX(.437) rotate(-.22deg)}
+.upcoming-mark b:last-child {top:54%;font-size:27cqw;transform:scaleX(.99)}
+.fest-mark {width:min(100%,108px);aspect-ratio:552/349}
+.fest-mark b {font-family:Libertario, sans-serif;font-weight:400;font-size:30cqw;left:4%;top:0;transform:rotate(-4deg) scaleX(1.1)}
+.fest-mark b+b {top:49%;left:7%;transform:rotate(-3deg)}
+.fest-mark i {display:inline-block;font-style:normal;transform:rotate(8deg)}
+.fest-mark i:last-child {transform:rotate(-10deg)}
+.template-events__festival:is(:hover,:focus-visible) .fest-mark {box-shadow:0 2px currentColor}
+.home-template .fest-mark {width:min(100%,160px);aspect-ratio:2544/387}
+.home-template .fest-mark b {font-size:17cqw;top:0;left:0;transform:rotate(-2deg)}
+.home-template .fest-mark b+b {left:50%}
+@media(min-width:621px){
+  .home-template .fest-mark{aspect-ratio:160/31}
+  .home-template .fest-mark b{font-size:19.5cqw}
+  .home-template .fest-mark b+b{margin:-1px 0 0 -3px}
+  aside.template-right .fest-mark{margin-top:5px}
+}
+/* The lettering comes from the 2844 × 489 desktop intro artwork.
+   Its three alternate alphabets preserve the different shapes of shared letters. */
+@font-face {
+  font-family: "ABW Intro";
+  src: url("../fonts/abw-intro.woff") format("woff");
+  font-display: block;
+}
+
+  .intro-hi::before, .intro-hi::after, .intro-and::before {
+    content: "";
+    position: absolute;
+    background: #ffcfde;
+  }
+  .intro-hi::before { left: .603em; top: .183em; width: .164em; height: .228em; }
+  .intro-hi::after { left: .812em; top: .728em; width: .198em; height: .187em; }
+  .sidebar-smile {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 120px;
+    height: 120px;
+    margin: auto 0 auto calc((var(--sidebar-video) - 120px) / 2 - 16px);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transform: rotate(90deg);
+    font: bold 96px/1 Arial, sans-serif;
+    letter-spacing: .12em;
+    padding-left: .12em;
+    box-sizing: border-box;
+    color: #111;
+  }
+  .sidebar-smile:is([aria-pressed="true"],.store-hi) {
+    transform: none;
+    padding: 0;
+    letter-spacing: normal;
+  }
+  .sidebar-smile .intro-hi {
+    position: relative;
+    font: 110px/1 "ABW Intro", sans-serif;
+    font-feature-settings: "ss01";
+  }
+  .sidebar-smile[aria-pressed="false"] .intro-hi,
+  .sidebar-smile[aria-pressed="true"] .smile-face { display: none; }
+  .sidebar-smile:is([aria-pressed="false"],.store-face)::after {
+    content: "";
+    position: absolute;
+    width: .16em;
+    aspect-ratio: 1;
+    background: #ffcfde;
+    top: 50%;
+    left: 61%;
+    translate: -50% -50%;
+  }
+@media(max-width:620px){
+  .home-template .home-rail .fest-mark{margin-top:5px}
+  .home-template .home-rail .fest-mark b+b{margin-left:-19px}
+  body.home-template .home-rail .template-events a.template-events__festival :is(time,small){display:inline-block;margin-block:0;vertical-align:baseline}
+  body.home-template .template-events__festival small{margin-left:.5em}
+  .home-template .upcoming-mark,.fest-mark,.home-template .fest-mark{width:min(100%,238px)}
+  .fest-mark{aspect-ratio:2544/387}
+  .fest-mark b,.fest-mark b+b{font-size:17cqw;top:0;left:0;transform:rotate(-2deg)}
+  .fest-mark b+b{left:50%}
 }

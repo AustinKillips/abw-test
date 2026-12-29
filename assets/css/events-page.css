@@ -13,12 +13,16 @@ body.site-contained.events-refresh > header.site-hero{border-bottom:1px dashed #
 #main .calendar-nav--next{opacity:.9}
 #main .calendar-month > span{
   font-family:"GT America Preview",Arial,sans-serif;
-  font-weight:500;
+  font-weight:700;
   font-size:clamp(16px,calc(10cqw - 9px),45px);
   line-height:1.25;
   text-align:center;
-  background:linear-gradient(#fff225,#fff225) center 65% / 100% .38em no-repeat;
+  background:none;
+  white-space:nowrap;
 }
+#main .calendar-month b{display:inline-block;font-weight:inherit;transform:rotate(-5deg)}
+#main .calendar-month b:nth-child(even){transform:translateY(.06em) rotate(4deg)}
+#main .calendar-month b:nth-child(3n){transform:translateY(-.05em) rotate(2deg)}
 #main .day{aspect-ratio:1;min-height:0;padding:0}
 #main .day--active{position:relative}
 #main .calendar-thumb{position:absolute;inset:3%;width:94%;height:94%;object-fit:cover;border:0}
@@ -85,11 +89,30 @@ body.site-contained.events-refresh > header.site-hero{border-bottom:1px dashed #
 }
 #main .calendar-nav--prev::before{transform:rotate(-14deg) scaleX(-1)}
 @media(min-width:801px){
+ #main .event-card__heading h3 .fest-mark{font-size:clamp(44px,5.5vw,55px)}
+ #main .event-card__date,#main .event-card__time-row,#main .event-card__time,
+ #main .event-card__meta div,#main .event-card__summary{font-size:17px}
+ #main .faq-layout{grid-template-columns:190px minmax(0,1fr)}
+ #main .faq-heading h2{font-size:50px;line-height:1.05}
+ #main .faq-heading h2>span:first-child mark{margin-left:-16px}
+ #main .faq-heading h2>span:nth-child(2) mark{margin-left:-12px}
+ #main .faq-heading h2>span:nth-child(3) mark{font-size:49px}
+ #main .faq-heading h2>span:nth-child(n+3){margin-top:-7px}
+ #main .faq-heading h2 .home-intro__bang{font-size:1.25em;line-height:.8;height:55px}
+ #main .event-card__category{
+   inset:auto 0 0 auto;
+   font-size:35px;
+   font-weight:400;
+   border:0;
+   max-width:100%;
+   box-sizing:border-box;
+ }
+ #main .event-card__summary-block{padding-bottom:42px}
  #main .events-calendar{padding-top:39px}
  #main .calendar-summary{margin-bottom:-15px}
  #main .calendar-panel{margin-top:-20px}
  #main .event-card{row-gap:var(--detail-gap);grid-template-rows:repeat(4,max-content) 1fr;grid-template-columns:min(34.775%,312.34px) repeat(2,minmax(0,1fr))}
- #main .event-card:nth-child(n) .event-card__heading h3{font-size:clamp(32px,4vw,45px);margin-bottom:10px}
+ #main .event-card:nth-child(n) .event-card__heading h3{font-size:clamp(32px,4vw,40px);font-weight:900;margin-bottom:10px;justify-self:center;text-align:center}
  #main .event-card__actions{margin-top:8px}
 
 }
@@ -167,3 +190,7 @@ body.site-contained.events-refresh > header.site-hero{border-bottom:1px dashed #
   #main .event-filters [data-event-filter="all"]{order:2}
   #main .events-expectations{border-block:1px dashed #111}
 }
+#main .event-card__heading h3 .fest-mark{width:6em;max-width:100%;aspect-ratio:5;opacity:1}
+#main .event-card__heading h3 .fest-mark b{font-size:19cqw;top:0;left:0;transform:rotate(-2deg)}
+#main .event-card__heading h3 .fest-mark b+b{left:50%}
+#main .event-card .fest-mark :is(b,i){font-family:Libertario,sans-serif;font-weight:400}

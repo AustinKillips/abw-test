@@ -20,6 +20,7 @@ body.site-contained main#main.about-page{padding:0;margin:0 auto;max-width:1000p
  background:#fff225;transform:rotate(-2deg) skewX(-10deg);
  clip-path:polygon(0 7%,97% 0,100% 86%,3% 100%);
 }
+.about-page .about-people[aria-labelledby="staff-heading"]{border-bottom:1px dashed #111}
 .about-page .about-people{padding:38px 2.7%;border:0;width:100%}
 @media(min-width:801px){
  .about-story::before{display:none}
@@ -29,7 +30,7 @@ body.site-contained main#main .about-story h1.about-logo{
   position:absolute;z-index:2;top:130px;left:5%;transform:translateY(-50%);
   width:min(50%,360px);margin:0;border:0;
 }
-.about-logo img{display:block;width:min(100%,338px);height:auto;padding-top:114px;margin-left:-15px}
+.about-logo img{display:block;width:min(100%,338px);height:auto;padding-top:114px;margin:-25px 0 0 -15px}
 .about-history{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -40,7 +41,7 @@ body.site-contained main#main .about-story h1.about-logo{
 }
 .about-history p{margin:0;text-wrap:pretty}
 .about-history p:first-child,.about-history h2{grid-column:1/-1}
-.about-history p:first-child{max-width:484.81px;font-size:1.15em}
+.about-history p:first-child{margin-top:-15px;max-width:484.81px;font-size:1.15em}
  .about-history h2{margin:6px auto 0 1px}
 }
 .about-people>h2{margin:0 0 32px;width:min(100%,1108px);font:800 clamp(38px,7.3vw,74px)/.93 "GT America Preview",Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
@@ -60,13 +61,15 @@ body.site-contained main#main .about-story h1.about-logo{
  .about-story{--history-width:78%}
  .about-story h1{font-size:5.85cqw}
  .about-page .about-people{width:100%;padding:32px 5%}
+ .about-history{border:1px dashed #111;border-left:0}
+ .about-page .about-people[aria-labelledby="board-heading"]{padding-block:10px}
  .about-staff,.about-board{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
  .about-bio{text-align:left}
 }
 @media(max-width:520px){
  .about-story{--history-width:92%}
  .about-history{padding:16px}
- .about-story h1 img{width:min(100%,273.44px);margin-block:-64px 5px}
+ .about-story h1 img{width:min(100%,273.44px);margin-block:-64px -3px;position:relative;z-index:1}
  .about-history h2 ~ p{max-width:285.39px}
  .about-story h1{font-size:7.08cqw;margin-bottom:0}
  .about-staff{grid-template-columns:1fr}
@@ -82,4 +85,8 @@ body.site-contained main#main .about-story h1.about-logo{
 
 @media(min-width:801px){
   body.site-contained main#main.about-page{grid-template-columns:minmax(0,1fr) calc(var(--rail-width) + var(--rail-inset))}
+}
+body.about-site .shop-nav .brand-mark .about-stamp{display:block;width:130px;max-width:none;height:auto}
+@media(max-width:800px){
+  body.about-site .shop-nav .brand-mark .about-stamp{width:85px}
 }

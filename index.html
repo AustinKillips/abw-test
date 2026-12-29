@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>All Bikes Welcome</title>
-  <link rel="stylesheet" href="./assets/css/grit.css?v=20261228-38">
-  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261228-38">
+  <link rel="stylesheet" href="./assets/css/grit.css?v=20261229-14">
+  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261229-14">
 </head>
 <body class="site-contained home-template">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -116,7 +116,7 @@
         <h1 class="menu-title">services:</h1>
         <div class="service-mosaic" role="group" aria-label="Bike shop services">
           <h1 class="desktop-intro">
-            <span class="intro-shop">bike shop</span>
+            <span class="intro-shop">bike <span>shop</span></span>
             <span class="intro-and">&amp;</span>
             <span class="intro-community">community</span>
             <span class="intro-space">space</span>
@@ -162,13 +162,11 @@
 
       <div class="home-rail">
         <section class="template-events" aria-labelledby="template-events-title">
-          <h2 id="template-events-title"><picture>
-            <img width="1235" height="727" src="./assets/images/upcoming-events.svg?v=20261228-1" alt="Upcoming events">
-          </picture></h2>
-          <a href="./events/#fix-a-flat-clinic-2027-02-19"><span>Fix a Flat Clinic</span><time datetime="2027-02-19T18:00:00-06:00">Feb 19<br>6–7:29 PM</time></a>
+          <h2 id="template-events-title"><strong class="upcoming-mark"><b>upcoming</b> <b>events</b></strong></h2>
+          <a href="./events/#fix-a-flat-clinic-2027-02-19"><span>Fix-a-Flat Clinic</span><time datetime="2027-02-19T18:00:00-06:00">Feb 19<br>6–7:29 PM</time></a>
           <a href="./events/#brake-adjust-clinic-2027-03-19"><span>Brake Adjust Clinic</span><time datetime="2027-03-19T18:00:00-05:00">Mar 19<br>6–7:29 PM</time></a>
           <a href="./events/#derailleur-adjust-clinic-2027-04-16"><span>Derailleur Adjust Clinic</span><time datetime="2027-04-16T18:00:00-05:00">Apr 16<br>6–7:29 PM</time></a>
-          <a class="template-events__festival" href="./grit-fest/" aria-label="Grit Fest"><picture><img src="./assets/images/grit-horizontal-logo.svg?v=20261227-1" width="2544" height="387" alt="Grit Fest"></picture><small data-hand-set>All Weekend</small></a>
+          <a class="template-events__festival" href="./grit-fest/" aria-label="Grit Fest"><strong class="fest-mark"><b>G<i>R</i>i<i>T</i></b> <b>F<i>E</i>S<i>T</i></b></strong><small data-hand-set>All Weekend</small></a>
         </section>
         <div role="group" class="template-right" aria-label="More from All Bikes Welcome">
           <div class="mobile-shop-links">
@@ -176,9 +174,10 @@
             <button type="button" aria-controls="newsletter-signup" aria-expanded="false">Newsletter</button>
             <a href="https://givebutter.com/allbikeswelcome">Donate</a>
           </div>
-          <button class="template-newsletter" type="button" aria-label="Sign up for the newsletter" aria-controls="newsletter-signup" aria-expanded="false"><img src="./assets/images/newsletter%20button%20.svg?v=20261223-1037" alt=""></button>
+          <button class="template-newsletter" type="button" aria-label="Sign up for the newsletter" aria-controls="newsletter-signup" aria-expanded="false"><strong class="newsletter-mark"><b>news</b><b>Letter</b></strong></button>
           <form aria-label="Newsletter subscription" id="newsletter-signup" method="post" action="https://gritfestival.us3.list-manage.com/subscribe/post?u=062855607bffdf1dc494e521c&amp;id=cedcc61b17&amp;f_id=0090c1e5f0" target="_self" hidden>
-            <input aria-label="Email address for newsletter" id="newsletter-email" type="email" name="EMAIL" autocomplete="email" placeholder="Email address" required>
+            <input aria-label="Email address for newsletter" id="newsletter-email" type="email" name="EMAIL" autocomplete="email" placeholder="Email address" required aria-describedby="newsletter-error">
+            <span id="newsletter-error" role="alert" hidden></span>
             <div aria-hidden="true" style="position:absolute;left:-5000px">
               <input type="text" name="b_062855607bffdf1dc494e521c_cedcc61b17" tabindex="-1" autocomplete="off" value="">
             </div>
@@ -201,7 +200,7 @@
       </div>
       <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
         <img src="./assets/images/a42.png" alt="Trans rights now!">
-        <img src="./assets/images/a56.png" alt="World Wide Web connecting people since 1991">
+        <img src="./assets/images/e18.gif" alt="I support right to repair">
         <img src="./assets/images/a127.gif" alt="Red and black flags">
         <img src="./assets/images/b14.png" alt="Year 2000 Y2K compliant">
       </div>
@@ -209,7 +208,7 @@
   </footer>
   <script src="./assets/js/shop-hours.js?v=20261228-15" defer></script>
   <script src="./assets/js/nav.js?v=20261228-16" defer></script>
-  <script src="./assets/js/newsletter.js?v=20261228-15" defer></script>
+  <script src="./assets/js/newsletter.js?v=20261229-11" defer></script>
   <script src="./assets/js/grit-fest.js" defer></script>
   <script src="./assets/js/home-events.js?v=20261228-35" defer></script>
 </body>

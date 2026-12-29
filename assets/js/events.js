@@ -163,13 +163,16 @@
     var image = event.image || '../assets/images/community-bike-shop.png';
     var googleUrl = googleCalendarUrl(event);
     var icsDownload = toSlug(event.title) + '.ics';
+    var heading = event.title === 'Grit Fest'
+      ? '<h3 aria-label="Grit Fest"><strong class="fest-mark"><b>G<i>R</i>i<i>T</i></b> <b>F<i>E</i>S<i>T</i></b></strong></h3>'
+      : '<h3>' + escapeHtml(event.title || 'Untitled event') + '</h3>';
 
     return [
       '<li id="' + escapeAttr(id) + '" class="event-card">',
       '  <div class="event-card__image" style="background-image:url(\'' + escapeAttr(image) + '\');"><span class="event-card__category">' + escapeHtml(event.type || 'ride') + '</span></div>',
       '  <div class="event-card__content">',
       '    <div class="event-card__heading">',
-      '      <h3>' + escapeHtml(event.title || 'Untitled event') + '</h3>',
+      heading,
       '      <p class="event-card__date"><strong>Date:</strong> ' + escapeHtml(event.displayDate) + '</p>',
       '    </div>',
       '    <div class="event-card__time-row"><strong>Time:</strong> ',
@@ -294,7 +297,9 @@
       '  <div class="calendar-panel">',
       '    <div class="calendar-month" role="group" aria-label="' + monthNames[monthIndex] + ' ' + year + '">',
       '      <button class="calendar-nav calendar-nav--prev" type="button" data-calendar-prev aria-label="Previous month"></button>',
-      '      <span>' + monthNames[monthIndex] + '</span>',
+      '      <span aria-hidden="true">' + monthNames[monthIndex].split('').map(function(letter){
+        return '<b>' + letter + '</b>';
+      }).join('') + '</span>',
       '      <button class="calendar-nav calendar-nav--next" type="button" data-calendar-next aria-label="Next month"></button>',
       '    </div>',
       '    <div class="calendar-days" aria-hidden="true">' + dayNames.map(function(day){ return '<span data-mobile="' + day.charAt(0).toLowerCase() + '">' + day + '</span>'; }).join('') + '</div>',

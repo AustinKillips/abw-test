@@ -16,7 +16,7 @@ body.service-refresh main#main.service-page { padding: 0; }
   font:400 27px/1.35 var(--service-font);
 }
 .service-introduction p { margin:0; }
-.service-folds { width: min(100%, 510px); }
+.service-folds { width: min(100%, 510px); --service-dither:#fff225 radial-gradient(rgb(0 0 0 / .32) .6px,transparent .8px) 0 0 / 3px 3px; }
 .service-fold { margin: 0; border: 0; }
 .service-fold + .service-fold { margin-top:10px; }
 .service-fold summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 7px 10px; background: #4e4848; color: white; mix-blend-mode: multiply; cursor: pointer; list-style: none; font: 700 clamp(22px, 2.8vw, 37px)/1.08 var(--service-font); letter-spacing: -.04em; }
@@ -64,6 +64,12 @@ body.service-refresh main#main.service-page { padding: 0; }
   #workshops .feature-text ul { box-sizing:border-box; width:min(100%,291.5px); }
   .service-desktop-break { display: none; }
   .service-fold + .service-fold { margin-top: 1px; }
+  #repairs .service-fold[open] > summary { margin-top: 10px; }
+  .service-fold--a-la-carte:not([open]) {
+    background:var(--service-dither);
+    isolation:isolate;
+  }
+  .service-fold--a-la-carte summary { mix-blend-mode:normal; }
   .service-fold summary { font-size: min(25px, 6.45cqw); padding-inline: clamp(4px, 10cqw - 29px, 10px); }
   .service-fold summary > span { padding-block: 5px; }
   .service-answer { font-size: 15px; }
@@ -177,7 +183,7 @@ html { scrollbar-gutter: stable; }
   .pricing-mobile{display:inline}
   #repairs{margin-bottom:0}
   #repairs .service-folds{margin-top:10px}
-  .programs-main .page-heading h1{font-size:15.446cqw}
+  .programs-main .page-heading h1{font-size:15.65cqw}
   .heading-colon{display:none}
   :is(.programs-main,.service-content) .heading-highlight{color:#111}
   .programs-main .programs-note{
@@ -191,8 +197,8 @@ html { scrollbar-gutter: stable; }
     border-top:0;
     border-bottom:1px dashed #111;
   }
-  body.site-contained main#main #service-title{font-size:18.23cqw}
-  #service-title .heading-highlight{margin-left:1px}
+  body.site-contained main#main #service-title{font-size:18.60cqw}
+  :is(#service-title,.programs-main h1) .heading-highlight{white-space:nowrap;margin-inline:auto}
   .events-content .page-heading h1{font-size:16.45cqw;line-height:.91}
 }
 @media(min-width:801px){
@@ -200,6 +206,10 @@ html { scrollbar-gutter: stable; }
     #repairs h1 { font-size: 16cqw; }
   }
   @container (min-width:621px){
+    #repairs {
+      --fold-left:clamp(10px,50cqw - 341px,75px);
+      --fold-width:min(100cqw - 20px,685px);
+    }
     #repairs h1{font-size:min(calc(9.8cqw - 5px),var(--desktop-page-title))}
     #repairs .service-pricing-note{
       grid-area:1 / 2;
@@ -209,7 +219,8 @@ html { scrollbar-gutter: stable; }
       width:min(268px, 100% + 40px);
       font-size:var(--note-size);
       opacity:.9;
-      margin:var(--note-offset) 0 0 -40px;
+      justify-self:end;
+      margin:var(--note-offset) clamp(0px, 44cqw - 226px, 140px) 0 0;
       padding:14px 20px;
 
       position:relative;
@@ -217,19 +228,42 @@ html { scrollbar-gutter: stable; }
     #repairs .pricing-desktop{font-size:inherit}
     #repairs .service-introduction {
       grid-area: 2 / 1 / 3 / -1;
-      width: min(100%, 684px);
+      width: min(100%, 695px);
       margin: 14px 0 0;
       padding-inline: 4px;
     }
     #repairs .service-introduction p {
       font-size:20px;
-      margin:-23px 0 0 6px;
-      width:min(420px,100% - 6px);
+      margin:-15px 0 10px 10px;
+      padding-top:4px;
+      position:relative;
+      padding-bottom:10px;
+      border-right:1px dashed #111;
+      box-sizing:border-box;
+      width:min(677px,100% - 10px);
+    }
+    #repairs .service-introduction p::after {
+      content:"";
+      position:absolute;
+      inset:auto 0 0 -14px;
+      border-bottom:1px dashed #111;
     }
     #repairs .service-folds {
       grid-area: 3 / 1 / 4 / -1;
-      width: min(100% - 20px, 800px);
-      margin-top: 18px;
+      width: var(--fold-width);
+      margin: 15px 0 0 var(--fold-left);
+    }
+    #repairs .service-fold--a-la-carte { --extension:calc(100% * 37 / 51); }
+    #repairs .service-fold--suspension { --extension:calc(100% * 12 / 88); }
+    #repairs :is(.service-fold--a-la-carte,.service-fold--suspension) summary {
+      position:relative;
+    }
+    #repairs :is(.service-fold--a-la-carte,.service-fold--suspension):not([open]) summary::after {
+      content:"";
+      position:absolute;
+      inset:0 auto 0 100%;
+      width:var(--extension);
+      background:var(--service-dither);
     }
   }
   .service-board.page-heading { --title-offset: -85px; --note-offset: calc(var(--title-offset) + 9px); --note-size:min(2.15cqw,17.89px); }
@@ -260,8 +294,8 @@ html { scrollbar-gutter: stable; }
   .programs-note{
     flex:1;
     opacity:.9;
-    margin:var(--note-offset) 22px 0 -13px;
-    padding-inline:calc(1.5cqw + 8px);
+    margin:var(--note-offset) clamp(0px, 50cqw - 321px, 95px) 0 -13px;
+    padding-inline:calc(1.5cqw + 8px) 1cqw;
 
   }
 }
