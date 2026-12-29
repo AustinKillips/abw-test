@@ -1,4 +1,5 @@
 (function(){
+  var siteRoot = new URL('../../', document.currentScript.src);
   var section = document.querySelector('.template-events');
   if (!section) return;
 
@@ -46,7 +47,7 @@
       var date = document.createElement('time');
       var id = String(event.id || event.title || 'event').toLowerCase()
         .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      link.href = '/events/#' + id;
+      link.href = new URL('events/#' + id, siteRoot).href;
       name.textContent = event.title || 'Untitled event';
       date.dateTime = event.start;
       date.textContent = [event.displayDate, event.displayTime].filter(Boolean).join(' · ');
@@ -61,7 +62,7 @@
       render(saved);
       return;
     }
-    fetch('/assets/data/events.json?v=20261210-1', { cache: 'no-store' })
+    fetch(new URL('assets/data/events.json?v=20261210-1', siteRoot), { cache: 'no-store' })
       .then(function(response){
         if (!response.ok) throw new Error('Unable to load events');
         return response.json();

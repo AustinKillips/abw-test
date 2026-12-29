@@ -20,8 +20,15 @@ while (queue.length) {
   fs.copyFileSync(source, target);
   if (/\.(html|css|js|json)$/.test(relative)) {
     const text = fs.readFileSync(source, 'utf8');
-    for (const match of text.matchAll(/["'](\/assets\/[^"']+)["']/g)) {
-      queue.push(decodeURIComponent(match[1].split('?')[0]).slice(1));
+    const refs = relative.endsWith('.css')
+      ? /url\(["'](\.{1,2}\/[^"']+)["']\)/g
+      : /["']((?:\.{0,2}\/)*assets\/[^"']+)["']/g;
+    for (const match of text.matchAll(refs)) {
+      const ref = decodeURIComponent(match[1].split(/[?#]/)[0]);
+      // HTML and JS use site paths, CSS URLs resolve from the stylesheet.
+      const asset = relative.endsWith('.css') ? path.join(path.dirname(relative), ref)
+        : ref.replace(/^(?:\.{0,2}\/)+/, '');
+      if (asset.startsWith('assets/') && !asset.endsWith('/')) queue.push(asset);
     }
   }
 }

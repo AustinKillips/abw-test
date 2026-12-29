@@ -277,14 +277,14 @@ body.home-template .shop-live {
 }
 @font-face {
   font-family: Libertario;
-  src: url("/assets/fonts/Libertario.otf") format("opentype");
+  src: url("../fonts/Libertario.otf") format("opentype");
   font-display: swap;
 }
 /* The lettering comes from the 2844 × 489 desktop intro artwork.
    Its three alternate alphabets preserve the different shapes of shared letters. */
 @font-face {
   font-family: "ABW Intro";
-  src: url("/assets/fonts/abw-intro.woff") format("woff");
+  src: url("../fonts/abw-intro.woff") format("woff");
   font-display: block;
 }
 
@@ -625,7 +625,7 @@ body.home-template .shop-live {
 @media (width < 88.96rem) {
   body.home-template .shop-nav .brand-mark { width: 66px; }
   body.home-template .shop-nav .brand-mark > img.brand-mark__default {
-    content: url("/assets/logos/alt-logo.svg");
+    content: url("../logos/alt-logo.svg");
     height: 33px;
     opacity: 1;
   }

@@ -4,11 +4,6 @@ body.service-refresh main#main.service-page { padding: 0; }
 .service-content { container-type:inline-size; --service-font: "GT America Preview", Arial, sans-serif; font-family: var(--service-font); min-width: 0; }
 .service-banner { isolation:isolate; position: relative; height: 260px; overflow: hidden; background: #fff; }
 .service-banner > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.service-wordmark { display: grid; color: #000; font: 900 64px/.83 var(--service-font); letter-spacing: -.055em; }
-.service-wordmark > span { display: block; }
-.service-wordmark > span:last-child { grid-column: 1 / -1; }
-.service-wordmark > span:not(:first-child) { font-stretch: condensed; font-size: .72em; letter-spacing: -.035em; line-height: 1.05; }
-.service-banner .service-wordmark { position: absolute; left: 14px; top: 18px; width: 260px; grid-template-columns: max-content 1fr; column-gap: .14em; align-items: baseline; color: white; font-size: 74px; }
 .service-board { position: relative; width: min(610px, calc(100% - 112px)); margin: -61px auto 90px; }
 .service-board h1 { position: relative; margin: 0 0 14px; font: 800 clamp(36px, 4.5vw, 58px)/1 var(--service-font); letter-spacing: -.035em; text-transform: uppercase; color: #000; }
 .service-content .page-heading h1 { margin-bottom:0; }
@@ -63,7 +58,6 @@ body.service-refresh main#main.service-page { padding: 0; }
   .service-pricing-note { font-size: 17px; }
   .service-page-layout { display: block; min-height: 0; }
   .service-banner { height: 230px; }
-  .service-banner .service-wordmark { font-size: 56px; width: 210px; }
   .service-board { width: calc(100% - 30px); margin: -24px auto 42px; }
   .service-board h1 { font-size: 38px; }
   #workshops .feature-text ul { box-sizing:border-box; width:min(100%,291.5px); }
@@ -74,14 +68,10 @@ body.service-refresh main#main.service-page { padding: 0; }
   .suspension-option h3 span { flex-shrink: 0; }
   .suspension-option h3 + p { max-width: 230px; }
 }
-/* Keep the stacked lettering within its narrow columns. */
-.service-wordmark > span:not(:first-child) { transform: scaleX(.76); transform-origin: left center; width: 131.58%; }
-.service-banner .service-wordmark { white-space: nowrap; z-index: 2; }
 .service-banner::before {
   z-index: 1;
   background-image: radial-gradient(#d6d6d6 .45px, transparent .6px);
 }
-.service-banner .service-wordmark > span { text-shadow: 2px 2px 0 #000, 0 0 4px #000; }
 .suspension-option:first-child { border-top: 0; }
 .service-pricing-note [data-hand-set] { white-space: nowrap; }
 .service-board { border: 0; padding: 0; }

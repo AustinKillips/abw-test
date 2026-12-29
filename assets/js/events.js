@@ -160,7 +160,7 @@
 
   function eventCard(event){
     var id = toSlug(event.id || event.title + '-' + event.start);
-    var image = event.image || '/assets/images/community-bike-shop.png';
+    var image = event.image || '../assets/images/community-bike-shop.png';
     var googleUrl = googleCalendarUrl(event);
     var icsDownload = toSlug(event.title) + '.ics';
 
@@ -274,7 +274,7 @@
       if (dateEvents.length) {
         var thumb = dateEvents[0].image ? '<img class="calendar-thumb" alt="" src="' + escapeAttr(dateEvents[0].image) + '">' : '';
         if (dateEvents[0].days) {
-          cells.push('<a class="day day--active' + todayClass(day) + '" href="/grit-fest/" aria-label="Grit Fest on October ' + day + '">' + thumb + '<span class="day-number">' + day + '</span>' + calendarPreview(fest) + '</a>');
+          cells.push('<a class="day day--active' + todayClass(day) + '" href="../grit-fest/" aria-label="Grit Fest on October ' + day + '">' + thumb + '<span class="day-number">' + day + '</span>' + calendarPreview(fest) + '</a>');
           continue;
         }
         if (!isUpcoming(dateEvents[0])) {
@@ -336,6 +336,13 @@
   });
 
   function showEvents(events){
+    events = events.map(function(event){
+      var item = Object.assign({}, event);
+      ['image', 'ics'].forEach(function(key){
+        if (item[key] && item[key].startsWith('/assets/')) item[key] = '..' + item[key];
+      });
+      return item;
+    });
     allEvents = publishedEvents(events.concat(nextGritFest()));
     if (list) list.classList.remove('events-list--fallback');
     applyFilter();
@@ -355,7 +362,7 @@
       showEvents(saved);
       return;
     }
-    fetch('/assets/data/events.json?v=20261210-1', { cache: 'no-store' })
+    fetch('../assets/data/events.json?v=20261210-1', { cache: 'no-store' })
       .then(function(response){
         if (!response.ok) throw new Error('Unable to load events');
         return response.json();

@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function(){
       nav.querySelectorAll('a[href]').forEach(function(link){
         var href = link.getAttribute('href');
         if (!href || href.indexOf('#') === 0 || href.indexOf('mailto:') === 0 || href.indexOf('http') === 0) return;
-        if (normalizePath(href) === currentPath) {
+        if (normalizePath(link.pathname) === currentPath) {
           link.setAttribute('aria-current', 'page');
         }
       });
@@ -131,9 +131,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if (nav) {
       var logo = document.createElement('a');
       logo.className = 'mobile-menu-logo';
-      logo.href = '/';
+      logo.href = header.querySelector('.brand-mark').href;
       logo.setAttribute('aria-label', 'All Bikes Welcome home');
-      logo.innerHTML = '<img src="/assets/logos/alt-logo.svg" alt="">';
+      logo.innerHTML = '<img src="' + new URL('assets/logos/alt-logo.svg', logo.href).href + '" alt="">';
       nav.prepend(logo);
 
       var footer = document.createElement('div');
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var instagram = header.querySelector('.instagram-link');
       if (instagram) socials.appendChild(instagram.cloneNode(true));
       var shop = document.createElement('a');
-      shop.href = '/store/';
+      shop.href = new URL('store/', logo.href).href;
       shop.setAttribute('aria-label', 'Online shop');
       shop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-2 12H5L3 8zm4 0 5-6 5 6M9 11v6m6-6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
       socials.appendChild(shop);

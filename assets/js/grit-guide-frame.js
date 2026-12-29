@@ -1,8 +1,8 @@
 (function(){
  const frame=document.getElementById('grit-guide');
  if(!frame)return;
- const welcome=frame.dataset.welcome;
- const guide='/assets/grit-guide/index.html';
+ const welcome=new URL(frame.dataset.welcome, document.baseURI).pathname;
+ const guide=new URL('../assets/grit-guide/index.html', document.baseURI).pathname;
  function syncFromParent(){
   const hash=location.hash==='#main'?'':location.hash;
   const path=hash?guide:welcome;
