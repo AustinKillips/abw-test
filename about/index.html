@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>About — All Bikes Welcome</title>
-  <link rel="stylesheet" href="../assets/css/grit.css?v=20261226-26">
-  <link rel="stylesheet" href="../assets/css/about-page.css?v=20261226-31">
+  <link rel="stylesheet" href="../assets/css/grit.css?v=20261228-38">
+  <link rel="stylesheet" media="(min-width:801px)" href="../assets/css/service-page.css?v=20261228-37">
+  <link rel="stylesheet" href="../assets/css/about-page.css?v=20261228-38">
 </head>
 <body class="site-contained about-site">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,7 +65,7 @@
       <section class="about-story">
         <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
           <defs>
-            <filter id="service-palette" color-interpolation-filters="sRGB">
+            <filter id="about-palette" color-interpolation-filters="sRGB">
               <!-- Map luminance to the Services photo inks, #3F1A2D and #FFFFFF. -->
               <feColorMatrix type="saturate" values="0"/>
               <feComponentTransfer>
@@ -80,12 +81,15 @@
             </filter>
           </defs>
         </svg>
-        <h1><img src="../assets/logos/logo-primary.svg?v=curves-1" alt="All Bikes Welcome"></h1>
+        <h1 class="about-logo"><img src="../assets/logos/logo-primary.svg?v=curves-1" alt="All Bikes Welcome"></h1>
+        <div class="service-banner photo-banner">
+          <img src="../assets/images/grit-353.png" alt="">
+        </div>
         <div class="about-history">
           <p><strong>is a nonprofit building community and opportunity with bicycles in Northwest Arkansas.</strong> We do this through our community bicycle shop, Grit Fest, and regular programs around Northwest Arkansas.</p>
           <h2>Our History</h2>
           <p>All Bikes Welcome began in 2019 as the Grit MTB Festival in Fayetteville’s Centennial Park. Over the years, the festival has grown with the needs of Northwest Arkansas, welcoming nearly 1,000 people to mountain biking since it began.</p>
-          <p>In 2027, All Bikes Welcome is opening a community bike shop in Fayetteville, AR. We believe in the bicycle’s power to bring people together. At the shop, people can find tools, affordable bikes, and help learning to use and repair them. Our rides and events give everyone a chance to join in.</p>
+          <p>In 2027, All Bikes Welcome is opening a community bike shop in Fayetteville, AR. We believe in the bicycle’s power to bring people together. At the shop, people can find tools, affordable bikes, and a community eager to support riders and any point in their journey with the bike. We believe wholeheartedly that the bike is so much more than just a tool for recreating or leisure time. Our project is one small contribution to the long legacy of leveraging the bike to to build a better world for all.</p>
         </div>
       </section>
       <section class="about-people" aria-labelledby="staff-heading">
@@ -165,6 +169,6 @@
   </footer>
   <script src="../assets/js/nav.js?v=20261217-14" defer></script>
   <script src="../assets/js/grit-fest.js" defer></script>
-  <script src="../assets/js/home-events.js?v=20261227-1" defer></script>
+  <script src="../assets/js/home-events.js?v=20261228-35" defer></script>
 </body>
 </html>

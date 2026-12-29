@@ -1,8 +1,10 @@
 body.site-contained main#main.about-page{padding:0;margin:0 auto;max-width:1000px;color:#111;background:#fff radial-gradient(rgb(0 0 0 / .16) .45px,transparent .65px) 0 0/3px 3px}
 .about-page *{box-sizing:border-box}
 .about-page{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(max-width:800px){
+ .about-story .service-banner{display:none}
 .about-story::before{z-index:-1;background-image:radial-gradient(#d6d6d6 .45px,transparent .6px)}
-.about-story::after{content:"";position:absolute;inset:0;z-index:-2;opacity:.7;filter:url("#service-palette");background:#381632 url('../images/grit-353.png') center/100% 100% no-repeat}
+.about-story::after{content:"";position:absolute;inset:0;z-index:-2;opacity:.7;filter:url("#about-palette");background:#381632 url('../images/grit-353.png') center/100% 100% no-repeat}
 .about-story{--history-width:64%;container-type:inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(100px,16vw,165px) 0 0;border:0}
 .about-story h1{width:calc(var(--history-width) - 4.8%);color:#000;font:800 4.75cqw/1 "GT America Preview",Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0 2.4% 0;text-shadow:0 1px 5px #fff}
 .about-history{color:#2e2d2d;border:2px solid #222;border-top:0;border-left:0;flex:1;background-image:radial-gradient(rgb(0 0 0 / .16) .45px,transparent .65px);background-size:3px 3px;background-color:white;width:var(--history-width);padding:12px 20px 38px;font:16px/1.3 "Crimson Pro Variable",Georgia,serif}
@@ -11,11 +13,6 @@ body.site-contained main#main.about-page{padding:0;margin:0 auto;max-width:1000p
 .about-history p+p{margin-top:1.3em}
 .about-history h2 ~ p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 .about-story h1 img{display:block;width:100%;height:auto}
-@media(min-width:700px){
-  body.about-site .shop-nav .brand-mark:not(:hover,:focus-visible)>.brand-mark__default{opacity:0}
-  body.about-site .shop-nav .brand-mark:not(:hover,:focus-visible)>.brand-mark__stamp{opacity:1}
-  body.about-site .shop-nav .brand-mark:is(:hover,:focus-visible)>.brand-mark__default{opacity:1}
-  body.about-site .shop-nav .brand-mark:is(:hover,:focus-visible)>.brand-mark__stamp{opacity:0}
 }
 .about-history h2{position:relative;isolation:isolate;width:fit-content;font:800 23px/1.1 "GT America Preview",Arial,sans-serif;text-transform:none;margin:16px auto}
 .about-history h2::before{
@@ -25,13 +22,26 @@ body.site-contained main#main.about-page{padding:0;margin:0 auto;max-width:1000p
 }
 .about-page .about-people{padding:38px 2.7%;border:0;width:100%}
 @media(min-width:801px){
- .about-story{--history-width:min(78%,399.47px)}
- .about-story h1 img{width:min(342.5px,100% - 15px);margin-left:15px}
- .about-history h2 ~ p{max-width:285.47px}
- .about-story h1{width:calc(var(--history-width) - 2.4%);font-size:74px;margin-top:-100px;}
-
- .about-story{min-height:767px;padding-top:140px}
- .about-story+.about-people{padding-top:15px}
+ .about-story::before{display:none}
+ .about-story .photo-banner > img{filter:url("#about-palette");opacity:.7}
+ .about-story{position:relative;container-type:inline-size;padding:0;border:0;border-bottom:1px dashed #111}
+body.site-contained main#main .about-story h1.about-logo{
+  position:absolute;z-index:2;top:130px;left:5%;transform:translateY(-50%);
+  width:min(50%,360px);margin:0;border:0;
+}
+.about-logo img{display:block;width:min(100%,338px);height:auto;padding-top:114px;margin-left:-15px}
+.about-history{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px 4cqw;
+  padding:24px 5% 36px;
+  color:#2e2d2d;
+  font:18px/1.4 "Crimson Pro Variable",Georgia,serif;
+}
+.about-history p{margin:0;text-wrap:pretty}
+.about-history p:first-child,.about-history h2{grid-column:1/-1}
+.about-history p:first-child{max-width:484.81px;font-size:1.15em}
+ .about-history h2{margin:6px auto 0 1px}
 }
 .about-people>h2{margin:0 0 32px;width:min(100%,1108px);font:800 clamp(38px,7.3vw,74px)/.93 "GT America Preview",Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
 .about-staff,.about-board{max-width:650px;margin-inline:auto;display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
@@ -60,8 +70,13 @@ body.site-contained main#main.about-page{padding:0;margin:0 auto;max-width:1000p
  .about-history h2 ~ p{max-width:285.39px}
  .about-story h1{font-size:7.08cqw;margin-bottom:0}
  .about-staff{grid-template-columns:1fr}
- .about-staff .about-profile{width:min(100%,260.5px)}
- .about-staff .about-profile--ian{--indent:clamp(0px,100% - 255px,100px);margin-left:var(--indent);max-width:calc(100% - var(--indent))}
+ .about-staff::before{
+   content:"";
+   grid-row:2;
+   margin:-12px -5.55556% -13px;
+   border-top:1px dashed #111;
+ }
+ .about-staff .about-profile{width:min(100%,260.5px);justify-self:center}
  .about-board h3{font-size:21px}
 }
 

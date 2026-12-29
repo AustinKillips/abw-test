@@ -176,7 +176,7 @@
       '      <time class="event-card__time" datetime="' + escapeAttr(event.start) + '">' + escapeHtml(event.displayTime) + '</time>',
       '    </div>',
       '    <div class="event-card__actions">',
-      '      <a aria-label="Google Calendar: add ' + escapeAttr(event.title) + ' (opens in a new tab)" href="' + escapeAttr(googleUrl) + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>',
+      '      <a aria-label="Google Calendar: add ' + escapeAttr(event.title) + ' (opens in a new tab)" href="' + escapeAttr(googleUrl) + '" target="_blank" rel="noopener noreferrer"><span class="calendar-full">Google Calendar</span><span class="calendar-short">GCal</span></a>',
       '      <a aria-label="ICS: download calendar file for ' + escapeAttr(event.title) + '" href="' + escapeAttr(event.ics || icsUrl(event)) + '" download="' + escapeAttr(icsDownload) + '">ICS</a>',
       '    </div>',
       '  </div>',
@@ -221,12 +221,6 @@
     list.innerHTML = events.map(eventCard).join('');
   }
 
-  function monthFromEvents(events){
-    var first = events[0] && /^\d{4}-\d{2}-\d{2}/.exec(events[0].start || '');
-    if (first) return new Date(Number(first[0].slice(0, 4)), Number(first[0].slice(5, 7)) - 1, 1);
-    var today = new Date();
-    return new Date(today.getFullYear(), today.getMonth(), 1);
-  }
 
   function eventsByDate(events){
     return events.reduce(function(index, event){
@@ -242,7 +236,7 @@
   function renderCalendar(events, requestedMonth){
     if (!calendar) return;
 
-    var month = requestedMonth || monthFromEvents(events);
+    var month = requestedMonth || new Date();
     visibleMonth = new Date(month.getFullYear(), month.getMonth(), 1);
     var year = visibleMonth.getFullYear();
     var monthIndex = visibleMonth.getMonth();
@@ -279,7 +273,7 @@
         }
         if (!isUpcoming(dateEvents[0])) {
           var past = dateEvents[0];
-          cells.push('<div class="day day--active" tabindex="0" role="group" aria-label="' +
+          cells.push('<div class="day day--active' + todayClass(day) + '" tabindex="0" role="group" aria-label="' +
             escapeAttr([past.title, past.displayDate, past.displayTime, past.location].filter(Boolean).join(', ')) +
             '">' + thumb + '<span class="day-number">' + day + '</span>' + calendarPreview(past) + '</div>');
           continue;
@@ -308,6 +302,20 @@
       '  </div>',
       '</div>'
     ].join('');
+    var todayCell = calendar.querySelector('.day--today');
+    if (todayCell) {
+      todayCell.setAttribute('aria-current', 'date');
+      var number = todayCell.querySelector('.day-number');
+      if (!number) {
+        number = document.createElement('span');
+        number.textContent = todayCell.textContent;
+        todayCell.replaceChildren(number);
+      }
+      number.classList.add('today-date');
+      var label = document.createElement('small');
+      label.textContent = 'today';
+      number.appendChild(label);
+    }
   }
 
 
