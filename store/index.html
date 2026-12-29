@@ -4,41 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Online Shop — All Bikes Welcome</title>
-  <link rel="stylesheet" href="/assets/css/grit.css?v=20260909-10">
+  <link rel="stylesheet" href="/assets/css/grit.css?v=20261226-26">
 </head>
-<body class="site-contained">
+<body class="site-contained store-refresh">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-hero">
     <div class="shop-nav">
       <div class="container">
         <a class="brand-mark" href="/" aria-label="All Bikes Welcome home">
-          <img src="/assets/logos/logo-primary.svg" alt="">
+          <img class="brand-mark__default" src="/assets/logos/logo-primary.svg?v=curves-1" alt="">
+          <img class="brand-mark__stamp" src="/assets/images/community-shop-stamp-cropped.png" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="/">Home</a>
-          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/bike-shop/"><span class="nav-desktop-label">Service</span><span class="nav-mobile-label">Bike Shop</span></a>
           <a href="/events/">Rides &amp; Events</a>
-          <a href="/store/" aria-current="page">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/programs/" class="nav-link">Programs</a>
-            <div class="nav-dropdown" aria-label="Programs menu">
+            <div class="nav-dropdown" role="group" aria-label="Programs menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
+          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/store/" aria-current="page">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/about/" class="nav-link">About</a>
-            <div class="nav-dropdown" aria-label="About menu">
+            <div class="nav-dropdown" role="group" aria-label="About menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
-          <a href="/bike-shop/">Bike Shop</a>
         </nav>
         <div class="header-tools">
-          <div class="utility-actions" aria-label="Quick actions">
+          <div class="utility-actions" role="group" aria-label="Quick actions">
             <a class="cart-link" href="/store/" aria-label="Store cart">
               <span class="cart-icon" aria-hidden="true"></span>
               <span class="cart-count">0</span>
@@ -51,52 +52,37 @@
               </svg>
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <a class="donate-link" href="mailto:info@allbikeswelcome.org?subject=Donation%20Question">Donate</a>
+            <a class="donate-link" href="https://givebutter.com/all-bikes-welcome">Donate</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="container">
-      <p class="eyebrow">Affordable Bikes</p>
-      <h1>Online Shop</h1>
-      <p class="lede">Shop items and tickets are maintained through our Lightspeed store.</p>
-    </div>
-    <div class="hero-photo hero-photo-large" aria-label="Grit Gram 2 bike shop video">
-      <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp">
-        <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-      </video>
-      <div class="hero-stamps" aria-hidden="true">
-        <span class="hero-stamp hero-stamp--yellow"><img src="/assets/images/stamp yellow.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp red.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp blue.png" alt=""></span>
-      </div>
-      <div class="hero-overlays" aria-hidden="true">
-        <img class="hero-overlay hero-overlay--play" src="/assets/images/lets-play-bikes.png" alt="">
-
-      </div>
-    </div>
   </header>
-  <main id="main" class="container">
-    <section>
-      <h2>Buy Tickets & Gear</h2>
-      <p>Our Lightspeed store hosts ticket sales and merchandise. Use the link below to browse and purchase.</p>
-      <p><a class="btn primary" href="https://your-lightspeed-store.example.com">Open Online Shop</a></p>
-      <p>If you need us to add buy buttons or embed product lists here, we can scaffold that once you provide Lightspeed embed code or API access.</p>
-    </section>
+  <main id="main" tabindex="-1" class="container store-page">
+    <div class="page-greeting content-measure">
+      <h1>Online shop</h1>
+    </div>
+    <svg class="store-coming-soon" viewBox="0 0 676 764" role="img" aria-label="Coming soon">
+      <image href="/assets/images/COMING%20SOON%20SHAPES.svg" width="676" height="764"/>
+      <text x="78" y="335" font-size="266" textLength="598" lengthAdjust="spacingAndGlyphs">COMING</text>
+      <text x="170" y="654" font-size="286" textLength="506" lengthAdjust="spacingAndGlyphs">SOON</text>
+    </svg>
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <p class="footer-quote">Hey Friend! <span aria-hidden="true">&lt;-&gt;</span> Let's play bikes!</p>
-      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home">
-        <img src="/assets/logos/alt-logo.svg" alt="" aria-hidden="true">
-      </a>
-      <form class="footer-newsletter" action="mailto:info@allbikeswelcome.org" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email address</label>
-        <input id="footer-newsletter-email" name="email" type="email" placeholder="Email Address → ↵">
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="container footer-grid home-footer">
+      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home"><img src="/assets/logos/alt-logo.svg" alt=""></a>
+      <div class="home-footer-info">
+        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>coming soon!</span></p>
+        <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
+      </div>
+      <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
+        <img src="/assets/images/a127.gif" alt="Red and black flags">
+        <img src="/assets/images/b14.png" alt="Year 2000 Y2K compliant">
+        <img src="/assets/images/e18.gif" alt="I support right to repair">
+        <img src="/assets/images/a42.png" alt="Trans rights now!">
+      </div>
     </div>
   </footer>
-  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/nav.js?v=20261217-14" defer></script>
 </body>
 </html>

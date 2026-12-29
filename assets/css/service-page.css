@@ -1,0 +1,209 @@
+/* Service board: image-led main column and a narrow community sidebar. */
+body.service-refresh main#main.service-page { padding: 0; }
+.service-page-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--rail-width) + var(--rail-inset)); }
+.service-content { container-type:inline-size; --service-font: "GT America Preview", Arial, sans-serif; font-family: var(--service-font); min-width: 0; }
+.service-banner { isolation:isolate; position: relative; height: 260px; overflow: hidden; background: #fff; }
+.service-banner > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.service-wordmark { display: grid; color: #000; font: 900 64px/.83 var(--service-font); letter-spacing: -.055em; }
+.service-wordmark > span { display: block; }
+.service-wordmark > span:last-child { grid-column: 1 / -1; }
+.service-wordmark > span:not(:first-child) { font-stretch: condensed; font-size: .72em; letter-spacing: -.035em; line-height: 1.05; }
+.service-banner .service-wordmark { position: absolute; left: 14px; top: 18px; width: 260px; grid-template-columns: max-content 1fr; column-gap: .14em; align-items: baseline; color: white; font-size: 74px; }
+.service-board { position: relative; width: min(610px, calc(100% - 112px)); margin: -61px auto 90px; }
+.service-board h1 { position: relative; margin: 0 0 14px; font: 800 clamp(36px, 4.5vw, 58px)/1 var(--service-font); letter-spacing: -.035em; text-transform: uppercase; color: #000; }
+.service-content .page-heading h1 { margin-bottom:0; }
+.service-introduction {
+  padding:0 15px;
+  width:min(100%,447px);
+  box-sizing:border-box;
+  text-align:left;
+  margin:81px 0 0;
+  font:400 27px/1.35 var(--service-font);
+}
+.service-introduction p { margin:0; }
+.service-folds { width: min(100%, 510px); }
+.service-fold { margin: 0; border: 0; }
+.service-fold + .service-fold { margin-top:10px; }
+.service-fold summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 7px 10px; background: #4e4848; color: white; mix-blend-mode: multiply; cursor: pointer; list-style: none; font: 700 clamp(22px, 2.8vw, 37px)/1.08 var(--service-font); letter-spacing: -.04em; }
+.service-fold summary::-webkit-details-marker { display: none; }
+.service-fold summary::before { content: '+'; }
+.service-fold[open] > summary::before { content: '×'; }
+.service-fold summary:focus-visible { outline: 3px solid #ee71a6; outline-offset: 2px; }
+.service-fold summary:hover { background: #393333; }
+.service-price { white-space: nowrap; }
+.service-fold--a-la-carte summary { width: min(224px, 100%); box-sizing: border-box; grid-template-columns: 24px minmax(0, 1fr); }
+.service-fold--suspension summary { width: min(393px, 100%); box-sizing: border-box; grid-template-columns: 24px minmax(0, 1fr); }
+.service-answer { background: #fff; border: 1px solid #4e4848; padding: 13px 15px 17px; color: #2e2d2d; font: 400 17px/1.35 var(--service-font); }
+.service-answer p { margin: 0 0 13px; }
+.service-answer p:last-child { margin-bottom: 0; }
+.service-price-list { margin: 0; }
+.service-price-list > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; border-bottom: 1px solid #555; padding: 3px 0; }
+.service-price-list dd { margin: 0; white-space: nowrap; }
+.service-note, .service-pricing-note { font: 400 14px/1.4 var(--service-font); color: #555; }
+.service-pricing-note { font-size:22px; line-height:1.55; max-width: 510px; margin-top: 16px; }
+.suspension-option + .suspension-option { border-top: 1px solid #aaa; padding-top: 15px; margin-top: 16px; }
+.suspension-option h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font: 700 21px/1.15 var(--service-font); text-transform: none; letter-spacing: -.02em; }
+.overhaul-note { font: italic 300 14px/1.4 var(--service-font); }
+@media (min-width: 621px) {
+  .service-fold--a-la-carte summary { width: 260px; }
+  .service-fold--suspension summary { width: 445px; }
+  .service-fold:is(.service-fold--a-la-carte, .service-fold--suspension) summary {
+    min-width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 800px) {
+  .service-page-layout { grid-template-columns: minmax(0,1fr); }
+  .service-banner { height: 260px; }
+  .service-board { width: calc(100% - 48px); margin-top: -35px; }
+  .service-fold summary { font-size: 25px; grid-template-columns: 16px minmax(0,1fr) auto; gap: 6px; }
+}
+@media (max-width: 620px) {
+  .service-pricing-note { font-size: 17px; }
+  .service-page-layout { display: block; min-height: 0; }
+  .service-banner { height: 230px; }
+  .service-banner .service-wordmark { font-size: 56px; width: 210px; }
+  .service-board { width: calc(100% - 30px); margin: -24px auto 42px; }
+  .service-board h1 { font-size: 38px; }
+  #workshops .feature-text ul { box-sizing:border-box; width:min(100%,291.5px); }
+  .service-desktop-break { display: none; }
+  .service-fold summary { font-size: clamp(20px, 5.5vw, 28px); }
+  .service-answer { font-size: 15px; }
+  .suspension-option h3 { font-size: 24px; }
+  .suspension-option h3 span { flex-shrink: 0; }
+  .suspension-option h3 + p { max-width: 230px; }
+}
+/* Keep the stacked lettering within its narrow columns. */
+.service-wordmark > span:not(:first-child) { transform: scaleX(.76); transform-origin: left center; width: 131.58%; }
+.service-banner .service-wordmark { white-space: nowrap; z-index: 2; }
+.service-banner::before {
+  z-index: 1;
+  background-image: radial-gradient(#d6d6d6 .45px, transparent .6px);
+}
+.service-banner .service-wordmark > span { text-shadow: 2px 2px 0 #000, 0 0 4px #000; }
+.suspension-option:first-child { border-top: 0; }
+.service-pricing-note [data-hand-set] { white-space: nowrap; }
+.service-board { border: 0; padding: 0; }
+
+
+
+.photo-banner, .page-heading { --service-font: "GT America Preview", Arial, sans-serif; }
+.photo-banner > img, .programs-banner > img { filter:url("#service-palette"); }
+.service-content .service-banner > img, .photo-banner > img { opacity:.95; }
+.photo-banner > img { object-position:center 42%; }
+.programs-banner > img { object-fit:fill; }
+.service-board.page-heading {
+  width:100%;
+  margin:0;
+  container-type:inline-size;
+  text-align:right;
+}
+.service-board.page-heading h1 { text-align:right; margin-top:0; }
+.pricing-mobile { display:none; }
+#repairs .service-folds { margin-top:30px; }
+.events-content .page-heading h1 { margin-bottom:0; font-size:min(8.8cqw,58px); }
+#repairs {
+  scroll-margin-top:6rem;
+  margin-bottom:20px;
+  text-align:left;
+}
+#repairs .service-folds, #repairs .service-pricing-note {
+  width:min(510px,100% - 30px);
+  margin-inline:auto;
+}
+.service-pricing-note {
+  box-sizing:border-box;
+  border:1px solid #777;
+  padding:12px;
+}
+/* Size both columns against the space remaining beside Upcoming Events. */
+@container (min-width: 621px) {
+  .service-content #repairs {
+    display:grid;
+    grid-template-columns:44% minmax(0,1fr);
+    align-items:start;
+    margin-bottom:20px;
+  }
+  #repairs h1 {
+    grid-area:1 / 2 / 2 / -1;
+    align-self:stretch;
+    display:grid;
+    align-items:center;
+    font-size:min(9.7cqw,80px);
+  }
+  #repairs .service-introduction {
+    grid-area:3 / 1 / 4 / -1;
+    width:min(100%,437px);
+    padding-inline:10px;
+  }
+  #repairs .service-folds {
+    grid-area:2 / 1 / 3 / -1;
+    width:min(100% - 20px,510px);
+    margin:20px 0 0 10px;
+    min-width:0;
+  }
+  #repairs .service-fold summary {
+    font-size:min(4.4cqw,37px);
+    grid-template-columns:.65em minmax(0,1fr) auto;
+    gap:.2em;
+    padding-inline:.26em;
+  }
+  #repairs .service-fold:is(.service-fold--a-la-carte,.service-fold--suspension) summary {
+    grid-template-columns:.65em minmax(0,1fr);
+  }
+  #repairs .service-fold--a-la-carte summary { width:51%; }
+  #repairs .service-fold--suspension summary { width:88%; }
+  #repairs .service-pricing-note {
+    grid-area:1 / 1;
+    width:auto;
+    margin:0;
+    min-height:min(9.94cqw,82.63px);
+    line-height:1.13;
+    padding:4px 12px;
+    border-inline:0;
+    font-size:min(2.56cqw,21.22px);
+  }
+  #repairs .pricing-desktop { font-size:min(2.32cqw,19.22px); }
+}
+@media(max-width:620px){
+  #repairs .service-introduction{margin-top:10px;font-size:16px}
+  #repairs .service-pricing-note{border:0;margin-top:0;padding-inline:0;font-size:clamp(15px,4cqw,17px)}
+  .pricing-desktop{display:none}
+  .pricing-mobile{display:inline}
+  #repairs{margin-bottom:0}
+  #repairs .service-folds{margin-top:10px}
+  .programs-main .page-heading h1{font-size:14.94cqw}
+  .service-content .page-heading h1{font-size:17.47cqw}
+  .events-content .page-heading h1{font-size:16.45cqw;line-height:.91}
+}
+@media(min-width:801px){
+  @container (min-width:621px){
+    .service-content #repairs{grid-template-columns:minmax(0,1fr) 44%}
+    #repairs h1{grid-area:1 / 1;font-size:min(9.7cqw,var(--desktop-page-title));margin-top:-.9em}
+    #repairs #service-title .heading-highlight { top: 0; }
+    #repairs .service-pricing-note{
+      grid-area:1 / 2;
+      border:0;
+      background:#000;
+      color:#fff;
+      width:min(283px, 100% + 12px);
+      margin:-68px 0 0 -12px;
+    }
+    #repairs .service-introduction {
+      grid-area: 2 / 1 / 3 / -1;
+      width: min(100%, 684px);
+      margin: 14px 0 0;
+      padding-inline: 4px;
+    }
+    #repairs .service-folds {
+      grid-area: 3 / 1 / 4 / -1;
+      width: min(100% - 20px, 812px);
+      margin-top: 18px;
+    }
+  }
+  .service-board.page-heading h1{font-size:var(--desktop-page-title)}
+  .page-heading .heading-highlight{opacity:.95}
+  .events-content .service-board.page-heading h1{margin-top:-80px}
+  .events-content .page-heading h1{font-size:min(8.8cqw,var(--desktop-page-title))}
+}

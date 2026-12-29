@@ -4,41 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>About — All Bikes Welcome</title>
-  <link rel="stylesheet" href="/assets/css/grit.css?v=20260909-10">
+  <link rel="stylesheet" href="/assets/css/grit.css?v=20261226-26">
+  <link rel="stylesheet" href="/assets/css/about-page.css?v=20261226-31">
 </head>
-<body class="site-contained about-refresh">
+<body class="site-contained about-site">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-hero">
     <div class="shop-nav">
       <div class="container">
         <a class="brand-mark" href="/" aria-label="All Bikes Welcome home">
-          <img src="/assets/logos/logo-primary.svg" alt="">
+          <img class="brand-mark__default" src="/assets/logos/logo-primary.svg?v=curves-1" alt="">
+          <img class="brand-mark__stamp" src="/assets/images/community-shop-stamp-cropped.png" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="/">Home</a>
-          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/bike-shop/"><span class="nav-desktop-label">Service</span><span class="nav-mobile-label">Bike Shop</span></a>
           <a href="/events/">Rides &amp; Events</a>
-          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/programs/" class="nav-link">Programs</a>
-            <div class="nav-dropdown" aria-label="Programs menu">
+            <div class="nav-dropdown" role="group" aria-label="Programs menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
+          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/about/" aria-current="page" class="nav-link">About</a>
-            <div class="nav-dropdown" aria-label="About menu">
+            <div class="nav-dropdown" role="group" aria-label="About menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
-          <a href="/bike-shop/">Bike Shop</a>
         </nav>
         <div class="header-tools">
-          <div class="utility-actions" aria-label="Quick actions">
+          <div class="utility-actions" role="group" aria-label="Quick actions">
             <a class="cart-link" href="/store/" aria-label="Store cart">
               <span class="cart-icon" aria-hidden="true"></span>
               <span class="cart-count">0</span>
@@ -51,92 +53,118 @@
               </svg>
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <a class="donate-link" href="mailto:info@allbikeswelcome.org?subject=Donation%20Question">Donate</a>
+            <a class="donate-link" href="https://givebutter.com/all-bikes-welcome">Donate</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="container about-team-hero">
-      <h1>Our Team</h1>
-      <p class="lede">The people helping All Bikes Welcome keep bikes moving through repair, education, rides, and community care.</p>
-    </div>
-    <div class="hero-photo hero-photo-large" aria-label="Grit Gram 2 bike shop video">
-      <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp">
-        <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-      </video>
-      <div class="hero-stamps" aria-hidden="true">
-        <span class="hero-stamp hero-stamp--yellow"><img src="/assets/images/stamp yellow.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp red.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp blue.png" alt=""></span>
-      </div>
-      <div class="hero-overlays" aria-hidden="true">
-        <img class="hero-overlay hero-overlay--play" src="/assets/images/lets-play-bikes.png" alt="">
-
-      </div>
-    </div>
   </header>
-  <main id="main" class="container team-page">
-    <section class="team-section">
-      <div class="team-section__heading">
-        <h2 aria-label="All Bikes Welcome staff">All B<span class="colored-dot-i">i</span>kes Welcome staff<span class="home-intro__bang">!</span></h2>
-      </div>
-      <div class="team-grid">
-        <article class="team-card">
-          <img class="team-card__image--austin" src="/assets/images/austin-killips-headshot.png" alt="Austin Killips" loading="lazy" decoding="async">
-          <div class="team-card__copy">
-            <h3>Austin Killips <span>(She/Her)</span></h3>
-            <p class="team-role">Executive Director</p>
-            <p>Austin has been in the bike industry for over a decade and brings a rare synthesis of experience as a mechanic and shop manager, influence as a professional racer, and a proven track record of social practice work.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <img src="/assets/images/20220822_NiceBikes_TeamCamp-Day2_0494.jpg" alt="Bike program participants working together outdoors" loading="lazy" decoding="async">
-          <div class="team-card__copy">
-            <h3>Ian Henriksen <span>(He/Him)</span></h3>
-            <p class="team-role">Shop Manager</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="team-section board-section">
-      <div class="team-section__heading">
-        <h2 aria-label="All Bikes Welcome board of directors">All B<span class="colored-dot-i">i</span>kes Welcome board of d<span class="colored-dot-i">i</span>rectors<span class="home-intro__bang">!</span></h2>
-      </div>
-      <div class="board-list">
-        <article>
-          <h3>Board Chair</h3>
-          <p>Supports the long-term direction of the shop and keeps the organization connected to its mission.</p>
-        </article>
-        <article>
-          <h3>Community Programs</h3>
-          <p>Helps shape partnerships, outreach, and access-focused programs for riders across the community.</p>
-        </article>
-        <article>
-          <h3>Finance & Operations</h3>
-          <p>Brings nonprofit stewardship, practical planning, and operational support to the work behind the scenes.</p>
-        </article>
-        <article>
-          <h3>Advocacy & Events</h3>
-          <p>Connects All Bikes Welcome with rides, public events, safer streets work, and local cycling culture.</p>
-        </article>
-      </div>
-    </section>
+  <main id="main" tabindex="-1" class="container about-page">
+    <div class="about-top">
+      <section class="about-story">
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <filter id="service-palette" color-interpolation-filters="sRGB">
+              <!-- Map luminance to the Services photo inks, #3F1A2D and #FFFFFF. -->
+              <feColorMatrix type="saturate" values="0"/>
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="2" intercept="-0.32"/>
+                <feFuncG type="linear" slope="2" intercept="-0.32"/>
+                <feFuncB type="linear" slope="2" intercept="-0.32"/>
+              </feComponentTransfer>
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.247059 1"/>
+                <feFuncG type="table" tableValues="0.101961 1"/>
+                <feFuncB type="table" tableValues="0.176471 1"/>
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+        <h1><img src="/assets/logos/logo-primary.svg?v=curves-1" alt="All Bikes Welcome"></h1>
+        <div class="about-history">
+          <p><strong>is a nonprofit building community and opportunity with bicycles in Northwest Arkansas.</strong> We do this through our community bicycle shop, Grit Fest, and regular programs around Northwest Arkansas.</p>
+          <h2>Our History</h2>
+          <p>All Bikes Welcome began in 2019 as the Grit MTB Festival in Fayetteville’s Centennial Park. Over the years, the festival has grown with the needs of Northwest Arkansas, welcoming nearly 1,000 people to mountain biking since it began.</p>
+          <p>In 2027, All Bikes Welcome is opening a community bike shop in Fayetteville, AR. We believe in the bicycle’s power to bring people together. At the shop, people can find tools, affordable bikes, and help learning to use and repair them. Our rides and events give everyone a chance to join in.</p>
+        </div>
+      </section>
+      <section class="about-people" aria-labelledby="staff-heading">
+        <h2 id="staff-heading">Meet<br>the Team</h2>
+        <div class="about-staff">
+          <article class="about-profile">
+            <img class="about-profile__image--austin" src="/assets/images/austin-killips-headshot.png" alt="Austin Killips" loading="lazy">
+            <div class="about-profile__copy">
+              <h3>Austin Killips <span>(She/Her)</span></h3>
+              <p class="about-role">Executive Director</p>
+              <p class="about-bio">Austin has been in the bike industry for over a decade. She used to race her bike a lot and probably wants to talk about the beautiful things lurking in the high desert mountains. Austin fell in love with bikes as a commuter pedaling all across Chicago and has returned to her true love of sharing the bicycle as a utilitarian tool for the masses.</p>
+              <a class="about-email" href="mailto:austin@example.com" title="Placeholder email address">email Austin</a>
+            </div>
+          </article>
+          <article class="about-profile about-profile--ian">
+            <img src="/assets/images/ian-henriksen.png" alt="Ian Henriksen jumping his bike during a race" loading="lazy">
+            <div class="about-profile__copy">
+              <h3>Ian Henriksen <span>(He/Him)</span></h3>
+              <p class="about-role">Shop Manager</p>
+              <p class="about-bio">Ian grew up wrenching in his family's bike shop and never stopped honing his skills. He brings a lifetime of experience fixing bicycles of all varieties in addition to extensive suspension service knowledge. When he's not printing specialized tools or turning the parking lot into a trials course, he can be found pedaling off the beaten path.</p>
+              <a class="about-email" href="mailto:ian@example.com" title="Placeholder email address">email Ian</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="about-people" aria-labelledby="board-heading">
+        <h2 id="board-heading">Meet<br>the Board</h2>
+        <div class="about-board">
+          <article>
+            <img class="about-portrait" src="/assets/images/elsyia%20springer.jpg" alt="" loading="lazy">
+            <h3>Elysia Springer</h3>
+            <p>Elysia is part owner and founder of Grango!</p>
+          </article>
+          <article>
+            <img class="about-portrait" src="/assets/images/kat%20wepler.jpg" alt="" loading="lazy">
+            <h3>Kat Wepler</h3>
+            <p>Kat is a production manager at TheatreSquared!</p>
+          </article>
+          <article>
+            <img class="about-portrait" style="object-position:50% 27%" src="/assets/images/kate-sparacio.png" alt="" loading="lazy">
+            <h3>Kate Sparacio</h3>
+            <p>Kate is a local legend of a ripper in Philly!</p>
+          </article>
+          <article>
+            <img class="about-portrait" src="/assets/images/eleanor%20blick.jpg" alt="" loading="lazy">
+            <h3>Eleanor Blick</h3>
+            <p>Eleanor is a</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <aside class="template-right" aria-label="More from All Bikes Welcome">
+      <section class="template-events" aria-labelledby="template-events-title">
+        <h2 id="template-events-title"><img src="/assets/images/upcoming-events.svg?v=d0cfbdc30bfc" alt="Upcoming events"></h2>
+        <a href="/events/#fix-a-flat-clinic-2027-02-19"><span>Fix a Flat Clinic</span><time datetime="2027-02-19T18:00:00-06:00">Feb 19<br>6–7:29 PM</time></a>
+        <a href="/events/#brake-adjust-clinic-2027-03-19"><span>Brake Adjust Clinic</span><time datetime="2027-03-19T18:00:00-05:00">Mar 19<br>6–7:29 PM</time></a>
+        <a href="/events/#derailleur-adjust-clinic-2027-04-16"><span>Derailleur Adjust Clinic</span><time datetime="2027-04-16T18:00:00-05:00">Apr 16<br>6–7:29 PM</time></a>
+        <a class="template-events__festival" href="/grit-fest/" aria-label="Grit Fest"><picture><source media="(max-width:620px)" srcset="/assets/images/grit-horizontal-logo.svg?v=20261224-1"><img src="/assets/images/grit-fest-text.svg?v=20261224-1" alt="Grit Fest"></picture><small data-hand-set>All Weekend</small></a>
+      </section>
+      <div class="template-socials"><a href="mailto:info@allbikeswelcome.org?subject=Listserv">LISTSERV</a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a></div>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <p class="footer-quote">Hey Friend! <span aria-hidden="true">&lt;-&gt;</span> Let's play bikes!</p>
-      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home">
-        <img src="/assets/logos/alt-logo.svg" alt="" aria-hidden="true">
-      </a>
-      <form class="footer-newsletter" action="mailto:info@allbikeswelcome.org" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email address</label>
-        <input id="footer-newsletter-email" name="email" type="email" placeholder="Email Address → ↵">
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="container footer-grid home-footer">
+      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home"><img src="/assets/logos/alt-logo.svg" alt=""></a>
+      <div class="home-footer-info">
+        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>coming soon!</span></p>
+        <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
+      </div>
+      <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
+        <img src="/assets/images/a127.gif" alt="Red and black flags">
+        <img src="/assets/images/b14.png" alt="Year 2000 Y2K compliant">
+        <img src="/assets/images/e18.gif" alt="I support right to repair">
+        <img src="/assets/images/a42.png" alt="Trans rights now!">
+      </div>
     </div>
   </footer>
-  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/nav.js?v=20261217-14" defer></script>
+  <script src="/assets/js/grit-fest.js" defer></script>
+  <script src="/assets/js/home-events.js?v=20261227-1" defer></script>
 </body>
 </html>

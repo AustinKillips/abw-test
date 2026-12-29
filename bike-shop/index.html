@@ -3,42 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Bike Shop — All Bikes Welcome</title>
-  <link rel="stylesheet" href="/assets/css/grit.css?v=20260909-10">
+  <title>Service — All Bikes Welcome</title>
+  <link rel="stylesheet" href="/assets/css/grit.css?v=20261226-26">
+  <link rel="stylesheet" href="/assets/css/service-page.css?v=20261228-1">
 </head>
-<body class="site-contained bike-shop-refresh">
+<body class="site-contained service-refresh">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-hero">
     <div class="shop-nav">
       <div class="container">
         <a class="brand-mark" href="/" aria-label="All Bikes Welcome home">
-          <img src="/assets/logos/logo-primary.svg" alt="">
+          <img class="brand-mark__default" src="/assets/logos/logo-primary.svg?v=curves-1" alt="">
+          <img class="brand-mark__stamp" src="/assets/images/community-shop-stamp-cropped.png" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="/">Home</a>
-          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/bike-shop/" aria-current="page"><span class="nav-desktop-label">Service</span><span class="nav-mobile-label">Bike Shop</span></a>
           <a href="/events/">Rides &amp; Events</a>
-          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/programs/" class="nav-link">Programs</a>
-            <div class="nav-dropdown" aria-label="Programs menu">
+            <div class="nav-dropdown" role="group" aria-label="Programs menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
+          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/about/" class="nav-link">About</a>
-            <div class="nav-dropdown" aria-label="About menu">
+            <div class="nav-dropdown" role="group" aria-label="About menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
-          <a href="/bike-shop/" aria-current="page">Bike Shop</a>
         </nav>
         <div class="header-tools">
-          <div class="utility-actions" aria-label="Quick actions">
+          <div class="utility-actions" role="group" aria-label="Quick actions">
             <a class="cart-link" href="/store/" aria-label="Store cart">
               <span class="cart-icon" aria-hidden="true"></span>
               <span class="cart-count">0</span>
@@ -51,69 +53,92 @@
               </svg>
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <a class="donate-link" href="mailto:info@allbikeswelcome.org?subject=Donation%20Question">Donate</a>
+            <a class="donate-link" href="https://givebutter.com/all-bikes-welcome">Donate</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="container hero-intro">
-      <div>
-        <p class="eyebrow">Bike Shop</p>
-        <h1 class="hero-logo">Service & Affordable Bikes</h1>
-        <p class="lede">Refurbished bikes, approachable repairs, used parts, and teaching-first shop time.</p>
-      </div>
-    </div>
-    <div class="hero-photo hero-photo-large" aria-label="Grit Gram 2 bike shop video">
-      <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp">
-        <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-      </video>
-      <div class="hero-stamps" aria-hidden="true">
-        <span class="hero-stamp hero-stamp--yellow"><img src="/assets/images/stamp yellow.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp red.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp blue.png" alt=""></span>
-      </div>
-      <div class="hero-overlays" aria-hidden="true">
-        <img class="hero-overlay hero-overlay--play" src="/assets/images/lets-play-bikes.png" alt="">
-
-      </div>
-    </div>
   </header>
 
-  <main id="main" class="container repair-page">
-    <div class="repair-heading"><h1>B<span class="colored-dot-i">i</span>ke serv<span class="colored-dot-i">i</span>ce<span class="home-intro__bang">!</span></h1><p>Repairs, tune-ups, and help keeping your bike rolling.</p></div>
-    <section class="repair-layout" aria-label="Bike shop services">
-      <aside class="repair-info">
-        <h2>Come say h<span class="colored-dot-i">i</span><span class="home-intro__bang">!</span></h2>
-        <h3><mark>located at:</mark></h3><p>1115 S School Ave<br>Fayetteville, AR 72701</p>
-        <h3><mark>open from:</mark></h3><p>Wednesday–Saturday<br>11am–7pm</p>
-        <h3>let’s talk repairs:</h3><p><a href="mailto:info@allbikeswelcome.org">Email the shop</a></p>
-        <p>Bring your bike by so we can look it over and talk through the work it needs.</p>
-        <div id="used-bikes"><h3>looking for a bike?</h3><p>We also repair donated bikes for everyday transportation and new adventures.</p><a href="/store/">Browse bikes →</a></div>
-      </aside>
-      <div id="repairs" class="service-folders repair-accordion">
-        <details class="service-folder" open><summary>flat fix</summary><div class="repair-answer"><p>Get rolling again with help finding the puncture, checking the tire, and replacing or patching the tube.</p></div></details>
-        <details class="service-folder" open><summary>tune-up</summary><div class="repair-answer"><p>A check of your bike’s shifting, braking, tires, and moving parts. We’ll discuss the adjustments and repairs your bike needs.</p></div></details>
-        <details class="service-folder" open><summary>brake adjust</summary><div class="repair-answer"><p>Help with rubbing brakes, worn pads, and lever feel so you can stop with confidence.</p></div></details>
-        <details class="service-folder" open><summary>shifting adjust</summary><div class="repair-answer"><p>For skipping gears, noisy shifting, or a chain that won’t stay where it belongs.</p></div></details>
-        <details class="service-folder" open><summary>tire &amp; tube replacement</summary><div class="repair-answer"><p>Find the right fit for your wheels and the riding you do.</p></div></details>
-        <details class="service-folder" open><summary>chain &amp; drivetrain care</summary><div class="repair-answer"><p>Check chain wear and talk through cleaning, lubrication, or replacing worn parts.</p></div></details>
+  <main id="main" tabindex="-1" class="container service-page">
+    <div class="service-page-layout">
+      <div class="service-content">
+        <div class="service-banner">
+          <img src="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.png" alt="Bicycle wheels in the shop">
+          <span class="service-wordmark" role="img" aria-label="Full service bike repair"><span>Full</span><span>service</span><span><span>bike</span> <span class="service-wordmark-repair">repair</span></span></span>
+        </div>
+        <section class="service-board page-heading" id="repairs" aria-labelledby="service-title">
+          <h1 id="service-title"><span class="heading-highlight">Services:</span></h1>
+          <div class="service-introduction"><p>Whether it's a flat fix, tune-up, or even suspension service, we're here to get you back to riding!</p></div>
+          <div class="service-folds">
+            <details class="service-fold service-fold--a-la-carte" name="service-board"><summary><span>À la carte</span></summary><div class="service-answer"><p>This is a non-comprehensive list of common services we provide.</p><dl class="service-price-list"><div><dt>Tire install</dt><dd>$15</dd></div><div><dt>Tubeless install</dt><dd>$30</dd></div><div><dt>Derailleur adjustment</dt><dd>$20</dd></div><div><dt>Brake adjustment</dt><dd>$20</dd></div><div><dt>Bartape wrap</dt><dd>$30</dd></div><div><dt>Wheel true</dt><dd>$35</dd></div><div><dt>Wheel build</dt><dd>$55</dd></div><div><dt>Brake bleed</dt><dd>$40</dd></div><div><dt>Chain install</dt><dd>$15</dd></div></dl></div></details>
+            <details class="service-fold service-fold--suspension" name="service-board"><summary><span>Suspension Service</span></summary><div class="service-answer"><section class="suspension-option"><h3>Mid-Season Service <span>$50</span></h3><p>A mid-season refresh for your fork or shock. We clean and inspect the components and refresh the lubrication to keep your suspension running smoothly. Bring your bike in so we can confirm the service needed.</p><p class="service-note">for each component + seal kit</p></section><section class="suspension-option"><h3>Full-Season Service <span>$140</span></h3><p>A full suspension service for your fork or shock, with a thorough inspection, cleaning, and refresh of seals and fluids. We’ll confirm the work needed for your suspension before starting.</p><p class="service-note">for each component + seal kit</p></section></div></details>
+            <details class="service-fold" name="service-board"><summary><span>Flat Fix</span><span class="service-price">$20</span></summary><div class="service-answer"><p>Get rolling again with help finding the puncture, checking the tire, and replacing or patching the tube.</p><p class="service-note">Parts priced separately</p></div></details>
+            <details class="service-fold" name="service-board"><summary><span>Safety Check</span><span class="service-price">Free</span></summary><div class="service-answer"><p>Bring your bike by for a safety check. We’ll look it over and discuss any adjustments or repairs it needs.</p><p class="service-note">No labor charge</p></div></details>
+            <details class="service-fold" name="service-board"><summary><span>Seasonal Tune-Up</span><span class="service-price">$100</span></summary><div class="service-answer">
+              <p>Seasonal tune-ups cover the essentials to keep you rolling. We recommend this service two to four times annually depending how much riding you do!</p>
+              <ul>
+                <li>Bike and drivetrain cleaning</li>
+                <li>Brake and shifting adjustment</li>
+                <li>Bolts torqued to spec</li>
+                <li>Basic wheel true</li>
+                <li>Lubricate cables, housing and chain</li>
+                <li>Safety check and test ride</li>
+              </ul>
+              <p class="service-note">Parts priced separately</p></div></details>
+            <details class="service-fold" name="service-board"><summary><span>Annual Tune-Up</span><span class="service-price">$180</span></summary><div class="service-answer">
+              <p>Our standard service package. Includes all labor performed in the Seasonal tune-up in addition to:</p>
+              <ul>
+                <li>Comprehensive wheel true</li>
+                <li>Surface bearing adjustment</li>
+                <li>Detailed deep cleaning of drivetrain and bike</li>
+                <li>Covers additional labor to replace most consumables (tires, chain, etc)</li>
+              </ul>
+              <p class="service-note">Parts priced separately</p></div></details>
+            <details class="service-fold" name="service-board"><summary><span>Full Overhaul</span><span class="service-price">$350</span></summary><div class="service-answer">
+              <p>We recommend an overhaul if your bike hasn't been serviced in some time and needs some extra care and attention. It includes everything in the annual tune-up in addition to:</p>
+              <ul>
+                <li>Complete strip down, cleaning and reassembly of bike</li>
+                <li>All bearing systems overhauled and adjusted</li>
+                <li>Drivetrain cleaned in ultrasonic parts washer</li>
+                <li>Align derailleur hanger</li>
+              </ul>
+              <p class="overhaul-note">This is a complete package and covers most additional non-suspension labor needed.</p>
+              <p class="service-note">Parts priced separately</p></div></details>
+          </div>
+          <p class="service-pricing-note"><span class="pricing-desktop">Prices are for labor.<br>Parts are priced separately.</span><span class="pricing-mobile">Prices are for labor; parts are priced separately</span><br>Estimates are always <span data-hand-set>free</span>.</p>
+        </section>
       </div>
-    </section>
+      <aside class="template-right" aria-label="More from All Bikes Welcome">
+      <section class="template-events" aria-labelledby="template-events-title">
+        <h2 id="template-events-title"><img src="/assets/images/upcoming-events.svg?v=d0cfbdc30bfc" alt="Upcoming events"></h2>
+        <a href="/events/#fix-a-flat-clinic-2027-02-19"><span>Fix a Flat Clinic</span><time datetime="2027-02-19T18:00:00-06:00">Feb 19<br>6–7:29 PM</time></a>
+        <a href="/events/#brake-adjust-clinic-2027-03-19"><span>Brake Adjust Clinic</span><time datetime="2027-03-19T18:00:00-05:00">Mar 19<br>6–7:29 PM</time></a>
+        <a href="/events/#derailleur-adjust-clinic-2027-04-16"><span>Derailleur Adjust Clinic</span><time datetime="2027-04-16T18:00:00-05:00">Apr 16<br>6–7:29 PM</time></a>
+        <a class="template-events__festival" href="/grit-fest/" aria-label="Grit Fest"><picture><source media="(max-width:620px)" srcset="/assets/images/grit-horizontal-logo.svg?v=20261224-1"><img src="/assets/images/grit-fest-text.svg?v=20261224-1" alt="Grit Fest"></picture><small data-hand-set>All Weekend</small></a>
+      </section>
+      <div class="template-socials"><a href="mailto:info@allbikeswelcome.org?subject=Listserv">LISTSERV</a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a></div>
+    </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <p class="footer-quote">Hey Friend! <span aria-hidden="true">&lt;-&gt;</span> Let's play bikes!</p>
-      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home">
-        <img src="/assets/logos/alt-logo.svg" alt="" aria-hidden="true">
-      </a>
-      <form class="footer-newsletter" action="mailto:info@allbikeswelcome.org" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email address</label>
-        <input id="footer-newsletter-email" name="email" type="email" placeholder="Email Address → ↵">
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="container footer-grid home-footer">
+      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home"><img src="/assets/logos/alt-logo.svg" alt=""></a>
+      <div class="home-footer-info">
+        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>coming soon!</span></p>
+        <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
+      </div>
+      <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
+        <img src="/assets/images/a127.gif" alt="Red and black flags">
+        <img src="/assets/images/b14.png" alt="Year 2000 Y2K compliant">
+        <img src="/assets/images/e18.gif" alt="I support right to repair">
+        <img src="/assets/images/a42.png" alt="Trans rights now!">
+      </div>
     </div>
   </footer>
-  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/nav.js?v=20261217-14" defer></script>
+  <script src="/assets/js/grit-fest.js" defer></script>
+  <script src="/assets/js/home-events.js?v=20261227-1" defer></script>
 </body>
 </html>

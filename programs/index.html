@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Programs — All Bikes Welcome</title>
-  <link rel="stylesheet" href="/assets/css/grit.css?v=20260909-10">
+  <link rel="stylesheet" href="/assets/css/grit.css?v=20261226-26">
+  <link rel="stylesheet" href="/assets/css/service-page.css?v=20261226-31">
 </head>
 <body class="site-contained">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -12,33 +13,34 @@
     <div class="shop-nav">
       <div class="container">
         <a class="brand-mark" href="/" aria-label="All Bikes Welcome home">
-          <img src="/assets/logos/logo-primary.svg" alt="">
+          <img class="brand-mark__default" src="/assets/logos/logo-primary.svg?v=curves-1" alt="">
+          <img class="brand-mark__stamp" src="/assets/images/community-shop-stamp-cropped.png" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="/">Home</a>
-          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/bike-shop/"><span class="nav-desktop-label">Service</span><span class="nav-mobile-label">Bike Shop</span></a>
           <a href="/events/">Rides &amp; Events</a>
-          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/programs/" aria-current="page" class="nav-link">Programs</a>
-            <div class="nav-dropdown" aria-label="Programs menu">
+            <div class="nav-dropdown" role="group" aria-label="Programs menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
+          <a href="/grit-fest/" data-hand-set>Grit Fest</a>
+          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/about/" class="nav-link">About</a>
-            <div class="nav-dropdown" aria-label="About menu">
+            <div class="nav-dropdown" role="group" aria-label="About menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
-          <a href="/bike-shop/">Bike Shop</a>
         </nav>
         <div class="header-tools">
-          <div class="utility-actions" aria-label="Quick actions">
+          <div class="utility-actions" role="group" aria-label="Quick actions">
             <a class="cart-link" href="/store/" aria-label="Store cart">
               <span class="cart-icon" aria-hidden="true"></span>
               <span class="cart-count">0</span>
@@ -51,96 +53,105 @@
               </svg>
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <a class="donate-link" href="mailto:info@allbikeswelcome.org?subject=Donation%20Question">Donate</a>
+            <a class="donate-link" href="https://givebutter.com/all-bikes-welcome">Donate</a>
           </div>
         </div>
       </div>
     </div>
     <!-- Hero toggle: remove the template wrapper to enable the video hero. -->
-    <template id="programs-hero-disabled">
-    <div class="hero-photo hero-photo-large" aria-label="Grit Gram 2 bike shop video">
-      <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp">
-        <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-      </video>
-      <div class="hero-stamps" aria-hidden="true">
-        <span class="hero-stamp hero-stamp--yellow"><img src="/assets/images/stamp yellow.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp red.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp blue.png" alt=""></span>
+  </header>
+  <main id="main" tabindex="-1" class="container programs-page">
+    <div class="programs-main">
+      <div class="service-banner programs-banner">
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <filter id="service-palette" color-interpolation-filters="sRGB">
+              <!-- Map luminance to the Services photo inks, #3F1A2D and #FFFFFF. -->
+              <feColorMatrix type="saturate" values="0"/>
+              <feComponentTransfer>
+                <feFuncR type="discrete" tableValues="0.247059 1"/>
+                <feFuncG type="discrete" tableValues="0.101961 1"/>
+                <feFuncB type="discrete" tableValues="0.176471 1"/>
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+        <img src="/assets/images/programs%20header%20image.png" alt="Group of cyclists wearing helmets">
       </div>
-      <div class="hero-overlays" aria-hidden="true">
-        <img class="hero-overlay hero-overlay--play" src="/assets/images/lets-play-bikes.png" alt="">
+      <div class="service-board page-heading"><h1><span class="heading-highlight">Programs:</span></h1></div>
+      <div class="programs-content">
+      <details id="community-stand" class="program-fold content-measure"><summary><span class="program-fold-title"><mark>Community Stand</mark></span><span class="program-hook">Want to fix your bike? <br>Don't have the expensive tools or a fancy stand?</span></summary><div class="program-feature feature-photo-left program-fold-panel">
+        <div class="feature-text">
 
+          <p>Well, we do! Democratizing access to both the tools and knowledge needed to keep your bike running is how we build an empowered community of riders of all ability levels. Our community stand is fully stocked with tools to be used by anyone during open hours! And, assuming we're not too busy with customers, we're always happy to lend a hand!</p>
+        </div>
+        <div class="feature-visual feature-visual-stand">
+          <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day2_0494.jpg" alt="A mechanic working on a bicycle in a repair stand" />
+          <div class="photo-overlay text-hours" aria-label="Community Stand hours">
+            <span class="overlay-kicker">Available every</span>
+            <strong>Tuesday - Saturday</strong>
+            <strong>11:00am - 7:00pm</strong>
+          </div>
+        </div>
+      </div></details>
+      <details id="workshops" class="program-fold content-measure"><summary><span class="program-fold-title"><mark>Workshops</mark></span><span class="program-hook">A medley of programming covering basic mechanical skills, advanced service, guides on how to buy a used bike, open shop nights and more!</span></summary><div class="program-feature feature-photo-left program-fold-panel">
+        <div class="feature-text">
+
+
+          <ul>
+            <li>QTFAG (Queer, Trans, Femmes, and Gays) open shop nights</li>
+            <li>Seasonal workshop series' covering essential bike repair skills</li>
+            <li>Community learning with educators from the bike world and beyond</li>
+          </ul>
+        </div>
+        <div class="feature-visual feature-visual-stand">
+          <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0157.jpg" alt="Two mechanics working on a bike in a repair stand" />
+        </div>
+      </div></details>
+
+      <section id="earn-a-bike" class="program-fold content-measure">
+        <div class="program-notice">
+          <h2 class="program-fold-title">Earn-a-bike</h2>
+          <span class="program-hook">We're working hard to get this program up and running! Check back here or inquire at the shop for more details.</span>
+        </div>
+      </section>
+
+      <section id="internships" class="program-fold content-measure">
+        <div class="program-notice">
+          <h2 class="program-fold-title">Internships</h2>
+          <span class="program-hook">We're working hard to get this program up and running! Check back here or inquire at the shop for more details!</span>
+        </div>
+      </section>
       </div>
     </div>
-    </template>
-  </header>
-  <main id="main" class="container programs-page">
-    <section id="community-stand" class="program-feature feature-photo-left">
-      <div class="feature-text">
-        <h2>Community Stand</h2>
-        <p>Want to fix your bike? <br>Don't have the expensive tools or a fancy stand? <br> <br> Well, we do! and we believe that democratizing access to both the tools and knowledge needed to keep your bike running is how we build an empowered community of riders of all ability levels<br><br> Our community stand is fully stocked with tools to be used by anyone during open hours! And, assuming we're not too busy with customers, we're always happy to lend a hand!</p>
-        <div class="photo-overlay text-hours" aria-label="Community Stand hours">
-          <span class="overlay-kicker">Available every</span>
-          <strong>Tuesday - Saturday</strong>
-          <strong>11:00am - 7:00pm</strong>
-        </div>
-      </div>
-      <div class="feature-visual feature-visual-stand">
-        <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day2_0494.jpg" alt="Bike repair bench with tools and a bike in a community shop" />
-      </div>
-    </section>
-    <section id="earn-a-bike" class="program-feature feature-photo-right">
-      <div class="feature-text">
-        <h2>Earn-a-Bike</h2>
-        <p>The Earn-a-Bike program is a five-to-six-week program where students ages 8-18 meet once a week for two hours a day with skilled Instructors. <br><br> Students gain hands-on bike mechanic skills while learning social skills to help navigate their lives at home, in the classroom, and out in the community.<br><br> </p>
-      </div>
-      <div class="feature-visual feature-visual-stand">
-        <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0235.jpg" alt="bike stand-in photo" />
-        <a class="btn primary image-cta" href="/about/">More Info ➔</a>
-      </div>
-    </section>
-
-    <section id="workshops" class="program-feature feature-photo-left">
-      <div class="feature-text">
-        <h2>Workshops</h2>
-        <p>A medley of programming covering basic mechanical skills, advanced service, guides on how to buy a used bike, open shop nights and more!</p>
-        <ul>
-          <li>QTFAG (Queer, Trans, Femmes, and Gays) Open Shop nights</li>
-          <li>Winter Workshop Series</li>
-          <li>Community Sourced Education Opportunities</li>
-        </ul>
-      </div>
-      <div class="feature-visual feature-visual-stand">
-        <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0157.jpg" alt="bike stand-in photo" />
-        <a class="btn primary image-cta" href="/events/">Upcoming Workshops  ➔</a>
-      </div>
-    </section>
-
-    <section id="internships" class="program-feature feature-photo-right internship-feature">
-      <div class="feature-text">
-        <h2>Internships</h2>
-        <p>Build shop skills, support community repair, and learn how a nonprofit bike shop runs from the inside.</p>
-        <p>Internships are hands-on, people-centered, and rooted in the same repair, access, and education work that powers our programs.</p>
-        <a class="btn primary" href="/about/">Learn more ➔</a>
-      </div>
-      <div class="feature-visual feature-visual-stand">
-        <img class="stand-photo" src="/assets/images/20220822_NiceBikes_TeamCamp-Day2_0342.jpg" alt="All Bikes Welcome rider on a wooded trail" />
-      </div>
-    </section>
+    <aside class="template-right" aria-label="More from All Bikes Welcome">
+      <section class="template-events" aria-labelledby="template-events-title">
+        <h2 id="template-events-title"><img src="/assets/images/upcoming-events.svg?v=d0cfbdc30bfc" alt="Upcoming events"></h2>
+        <a href="/events/#fix-a-flat-clinic-2027-02-19"><span>Fix a Flat Clinic</span><time datetime="2027-02-19T18:00:00-06:00">Feb 19<br>6–7:29 PM</time></a>
+        <a href="/events/#brake-adjust-clinic-2027-03-19"><span>Brake Adjust Clinic</span><time datetime="2027-03-19T18:00:00-05:00">Mar 19<br>6–7:29 PM</time></a>
+        <a href="/events/#derailleur-adjust-clinic-2027-04-16"><span>Derailleur Adjust Clinic</span><time datetime="2027-04-16T18:00:00-05:00">Apr 16<br>6–7:29 PM</time></a>
+        <a class="template-events__festival" href="/grit-fest/" aria-label="Grit Fest"><picture><source media="(max-width:620px)" srcset="/assets/images/grit-horizontal-logo.svg?v=20261224-1"><img src="/assets/images/grit-fest-text.svg?v=20261224-1" alt="Grit Fest"></picture><small data-hand-set>All Weekend</small></a>
+      </section>
+      <div class="template-socials"><a href="mailto:info@allbikeswelcome.org?subject=Listserv">LISTSERV</a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FACEBOOK</a></div>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <p class="footer-quote">Hey Friend! <span aria-hidden="true">&lt;-&gt;</span> Let's play bikes!</p>
-      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home">
-        <img src="/assets/logos/alt-logo.svg" alt="" aria-hidden="true">
-      </a>
-      <form class="footer-newsletter" action="mailto:info@allbikeswelcome.org" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email address</label>
-        <input id="footer-newsletter-email" name="email" type="email" placeholder="Email Address → ↵">
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="container footer-grid home-footer">
+      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home"><img src="/assets/logos/alt-logo.svg" alt=""></a>
+      <div class="home-footer-info">
+        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>coming soon!</span></p>
+        <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
+      </div>
+      <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
+        <img src="/assets/images/a127.gif" alt="Red and black flags">
+        <img src="/assets/images/b14.png" alt="Year 2000 Y2K compliant">
+        <img src="/assets/images/e18.gif" alt="I support right to repair">
+        <img src="/assets/images/a42.png" alt="Trans rights now!">
+      </div>
     </div>
   </footer>
-  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/nav.js?v=20261217-14" defer></script>
+  <script src="/assets/js/grit-fest.js" defer></script>
+  <script src="/assets/js/home-events.js?v=20261227-1" defer></script>
 </body>
 </html>

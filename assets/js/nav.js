@@ -33,6 +33,10 @@ document.addEventListener('DOMContentLoaded', function(){
 
       var scale = getHandSetScale(heading);
       heading.textContent = '';
+      var readable = document.createElement('span');
+      readable.className = 'sr-only';
+      readable.textContent = text;
+      heading.appendChild(readable);
       heading.dataset.handSetDone = 'true';
 
       Array.from(text).forEach(function(char, index){
@@ -41,15 +45,16 @@ document.addEventListener('DOMContentLoaded', function(){
         var values = getHandSetValues(text, index, scale);
 
         span.className = 'hand-set-letter';
+        span.setAttribute('aria-hidden','true');
         span.textContent = letter;
         span.style.setProperty('--rot', values.rotate + 'deg');
         span.style.setProperty('--dy', values.offsetY + 'px');
         span.style.zIndex = String(10 + index);
-        span.style.marginRight = values.space;
+        span.style.marginRight = 'var(--letter-gap, ' + values.space + ')';
 
         if (letter === '\u00A0') {
           span.style.width = '0.22em';
-          span.style.marginRight = values.space;
+          span.style.marginRight = 'var(--letter-gap, ' + values.space + ')';
         }
 
         heading.appendChild(span);
@@ -89,6 +94,30 @@ document.addEventListener('DOMContentLoaded', function(){
       video.playbackRate = 0.75;
     }
 
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'motion-toggle';
+    video.after(toggle);
+    function syncPlayback(){
+      toggle.classList.toggle('is-paused', video.paused);
+      toggle.textContent = video.paused ? 'Play video' : 'Pause video';
+    }
+    function play(){ video.play().catch(syncPlayback); }
+    toggle.addEventListener('click', function(){ if (video.paused) play(); else video.pause(); });
+    var mobileHero = video.closest('.home-template .template-left .hero-photo');
+    if (mobileHero) {
+      mobileHero.addEventListener('click', function(event){
+        if (!toggle.contains(event.target) && window.matchMedia('(max-width:620px)').matches) {
+          toggle.click();
+        }
+      });
+    }
+    video.addEventListener('play', syncPlayback);
+    video.addEventListener('pause', syncPlayback);
+    motion.addEventListener('change', function(){ if (motion.matches) video.pause(); });
+    syncPlayback();
+    if (!motion.matches) play();
     setHeroPlaybackRate();
     video.addEventListener('loadedmetadata', setHeroPlaybackRate);
     video.addEventListener('play', setHeroPlaybackRate);
@@ -97,11 +126,54 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('.nav-toggle').forEach(function(btn){
     var header = btn.closest('.shop-nav');
     var nav = header ? header.querySelector('.nav-links') : null;
+    var mobile = window.matchMedia('(max-width:699px)');
+
+    if (nav) {
+      var logo = document.createElement('a');
+      logo.className = 'mobile-menu-logo';
+      logo.href = '/';
+      logo.setAttribute('aria-label', 'All Bikes Welcome home');
+      logo.innerHTML = '<img src="/assets/logos/alt-logo.svg" alt="">';
+      nav.prepend(logo);
+
+      var footer = document.createElement('div');
+      footer.className = 'mobile-menu-footer';
+      footer.innerHTML = '<div class="mobile-menu-contact"><a href="tel:+14725555555">call us</a><a href="mailto:info@allbikeswelcome.org">email us</a><div class="mobile-menu-socials"></div></div><div class="mobile-menu-badges" role="group" aria-label="Community web badges"></div>';
+      var socials = footer.querySelector('.mobile-menu-socials');
+      var instagram = header.querySelector('.instagram-link');
+      if (instagram) socials.appendChild(instagram.cloneNode(true));
+      var shop = document.createElement('a');
+      shop.href = '/store/';
+      shop.setAttribute('aria-label', 'Online shop');
+      shop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-2 12H5L3 8zm4 0 5-6 5 6M9 11v6m6-6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+      socials.appendChild(shop);
+      var donate = document.createElement('a');
+      donate.href = 'https://givebutter.com/all-bikes-welcome';
+      donate.setAttribute('aria-label', 'Donate');
+      donate.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3 3h6l4-4 2 2-6 6H8l-5-3zm9-3C3 5 9 0 12 5c3-5 9 0 0 6z" fill="currentColor"/></svg>';
+      socials.appendChild(donate);
+      ['e18.gif', 'a42.png', 'a127.gif', 'b14.png'].forEach(function(file){
+        var source = document.querySelector('.home-footer-blinkies img[src$="' + file + '"]');
+        if (source) footer.querySelector('.mobile-menu-badges').appendChild(source.cloneNode(true));
+      });
+      nav.appendChild(footer);
+    }
 
     function setOpen(open){
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      open = open && mobile.matches;
       btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('mobile-menu-open', open);
       if (nav) nav.classList.toggle('show', open);
+      document.querySelectorAll('body > main, body > footer, .hero-photo, .shop-nav .brand-mark, .shop-nav .utility-actions > a, .skip-link').forEach(function(item){
+        item.inert = open;
+      });
+      if (open && nav) nav.querySelector('a').focus();
+      if (!open && wasOpen && mobile.matches) btn.focus();
     }
+
+    mobile.addEventListener('change', function(){setOpen(false);});
 
     btn.addEventListener('click', function(){
       var expanded = btn.getAttribute('aria-expanded') === 'true';
@@ -118,7 +190,16 @@ document.addEventListener('DOMContentLoaded', function(){
 
     document.addEventListener('keydown', function(event){
       if (event.key === 'Escape') {
+        var wasOpen = btn.getAttribute('aria-expanded') === 'true';
         setOpen(false);
+        if (wasOpen) btn.focus();
+      }
+      if (event.key === 'Tab' && nav && btn.getAttribute('aria-expanded') === 'true') {
+        var links = Array.from(nav.querySelectorAll('a[href]')).filter(function(link){return link.getClientRects().length;});
+        var focusable = links.concat(btn);
+        var index = focusable.indexOf(document.activeElement);
+        event.preventDefault();
+        focusable[(index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
       }
     });
   });

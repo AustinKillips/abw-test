@@ -4,41 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Grit Fest — All Bikes Welcome</title>
-  <link rel="stylesheet" href="/assets/css/grit.css?v=20260909-10">
+  <link rel="preload" href="/assets/grit-guide/w95f.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/grit-guide/grit-screenprint-mobile.webp" as="image" media="(max-width:600px)">
+  <link rel="stylesheet" href="/assets/css/grit.css?v=20261226-26">
 </head>
-<body class="site-contained">
+<body class="site-contained grit-fest-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-hero">
+    <h1 class="sr-only">Grit Fest</h1>
     <div class="shop-nav">
       <div class="container">
         <a class="brand-mark" href="/" aria-label="All Bikes Welcome home">
-          <img src="/assets/logos/logo-primary.svg" alt="">
+          <img class="brand-mark__default" src="/assets/logos/logo-primary.svg?v=curves-1" alt="">
+          <img class="brand-mark__stamp" src="/assets/images/community-shop-stamp-cropped.png" alt="">
         </a>
         <nav id="primary-nav" class="nav-links" aria-label="Primary">
           <a href="/">Home</a>
-          <a href="/grit-fest/" aria-current="page" data-hand-set>Grit Fest</a>
+          <a href="/bike-shop/"><span class="nav-desktop-label">Service</span><span class="nav-mobile-label">Bike Shop</span></a>
           <a href="/events/">Rides &amp; Events</a>
-          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/programs/" class="nav-link">Programs</a>
-            <div class="nav-dropdown" aria-label="Programs menu">
+            <div class="nav-dropdown" role="group" aria-label="Programs menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
+          <a href="/grit-fest/" aria-current="page" data-hand-set>Grit Fest</a>
+          <a href="/store/">Online Shop</a>
           <div class="nav-item has-menu">
             <a href="/about/" class="nav-link">About</a>
-            <div class="nav-dropdown" aria-label="About menu">
+            <div class="nav-dropdown" role="group" aria-label="About menu">
               <a href="/programs/#community-stand">Community Stand</a>
               <a href="/programs/#earn-a-bike">Earn-a-Bike</a>
               <a href="/programs/#internships">Internships</a>
             </div>
           </div>
-          <a href="/bike-shop/">Bike Shop</a>
         </nav>
         <div class="header-tools">
-          <div class="utility-actions" aria-label="Quick actions">
+          <div class="utility-actions" role="group" aria-label="Quick actions">
             <a class="cart-link" href="/store/" aria-label="Store cart">
               <span class="cart-icon" aria-hidden="true"></span>
               <span class="cart-count">0</span>
@@ -51,291 +55,33 @@
               </svg>
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-            <a class="donate-link" href="mailto:info@allbikeswelcome.org?subject=Donation%20Question">Donate</a>
+            <a class="donate-link" href="https://givebutter.com/all-bikes-welcome">Donate</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="grit-marquee" aria-hidden="true">
-      <span>CALL TODAY 1-810-GRIT-NOW * CALL TODAY 1-810-474-8669 *</span>
-      <span>CALL TODAY 1-810-GRIT-NOW * CALL TODAY 1-810-474-8669 *</span>
-    </div>
-    <div class="hero-photo hero-photo-large" aria-label="Grit Gram 2 bike shop video">
-      <video class="hero-video" autoplay muted loop playsinline poster="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp">
-        <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-      </video>
-      <div class="hero-stamps" aria-hidden="true">
-        <span class="hero-stamp hero-stamp--yellow"><img src="/assets/images/stamp yellow.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp red.png" alt=""></span>
-        <span class="hero-stamp"><img src="/assets/images/stamp blue.png" alt=""></span>
-      </div>
-      <div class="hero-overlays" aria-hidden="true">
-        <img class="hero-overlay hero-overlay--play" src="/assets/images/lets-play-bikes.png" alt="">
-
-      </div>
-    </div>
   </header>
 
-  <main id="main" class="container grit-fest-page">
-    <section class="grit-archive-hero" aria-label="Grit Fest archival collage">
-      <div class="grit-video-header-wrap">
-        <video class="grit-video-header" autoplay muted loop playsinline poster="/assets/images/grit+squarespace+header.webp">
-          <source src="/assets/images/hero-preview.mp4" type="video/mp4">
-        </video>
-        <div class="grit-video-overlay"></div>
-      </div>
-
-      <div class="grit-archive-poster">
-        <h1 class="grit-archive-wordmark-wrap" aria-label="Grit Fest">
-          <span class="grit-archive-wordmark">GRIT</span>
-          <span class="grit-archive-wordmark grit-archive-wordmark--second">FEST</span>
-        </h1>
-
-        <div class="grit-archive-side">
-          <p class="grit-archive-callout">CALL TODAY!<br>1-810-GRITNOW<br>(474-8668)</p>
-          <p class="grit-archive-tagline">a place<br>to play bikes<br>with your friends</p>
-        </div>
-
-        <div class="grit-archive-meta">
-          <p>LAKE LEATHERWOOD</p>
-          <p>EUREKA SPRINGS, AR</p>
-          <p>OCTOBER</p>
-          <p class="grit-archive-date">2 3 4<br>2026</p>
-        </div>
-      </div>
-
-      <div class="grit-stamp-row" aria-hidden="true">
-        <div class="grit-stamp grit-stamp--tree">
-          <svg viewBox="0 0 200 200" role="img" aria-label="pine tree stamp">
-            <path d="M100 16 140 92h-28v26h16v16h-16v38H104V134H88v-16h16V92H76L100 16z" fill="currentColor"/>
-            <rect x="92" y="118" width="16" height="28" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="grit-stamp grit-stamp--boot">
-          <svg viewBox="0 0 220 220" role="img" aria-label="boot stamp">
-            <path d="M46 64c18-5 38-12 62-12 31 0 58 11 78 28 8 7 12 16 12 29 0 28-31 46-68 46h-69c-19 0-34-15-34-34 0-20 11-38 19-46zM82 67c11 0 24 2 34 5v24H71V78c4-7 9-11 11-11zm10 60h50c24 0 41-14 41-28 0-5-3-11-9-16-10-10-23-17-40-17-20 0-42 7-58 20v41h16zM73 150h88v12c0 12-10 22-22 22H93c-12 0-20-10-20-22v-12z" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="grit-stamp grit-stamp--butterfly">
-          <svg viewBox="0 0 220 160" role="img" aria-label="butterfly stamp">
-            <g fill="currentColor">
-              <path d="M36 82c-18-20-21-41-12-52 20 0 33 16 39 39-8 4-20 9-27 13zm149-18c18 0 21 21 12 52-18-7-31-12-41-17 5-18 17-35 29-35zm-77-26c-11 0-21 3-29 9 20 10 31 27 35 50 1-25 0-42-6-59zm-14 91c5 18 12 27 26 27 15 0 27-10 32-27-13 5-31 7-58 0zm57-62c6 18 17 32 34 42-22 0-39-7-50-20 2-7 7-16 16-22zm-76 17c-12 8-27 14-43 16 18 9 38 12 57 13-3-12-7-20-14-29zm111 0c14 8 28 14 42 17-17 10-38 14-58 13 7-11 9-19 16-30z"/>
-            </g>
-            <path d="M110 40v80" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="grit-archive-strip">
-        <figure class="grit-archive-photo grit-archive-photo--camp">
-          <img src="/assets/images/20220822_NiceBikes_TeamCamp-Day1_0221.jpg.webp" alt="Bikers at camp in a grassy field">
-        </figure>
-        <figure class="grit-archive-photo grit-archive-photo--trail">
-          <img src="/assets/images/20220822_NiceBikes_TeamCamp-Day2_0494.jpg" alt="Mountain bike rider on a trail through the woods">
-        </figure>
-      </div>
-    </section>
-
-    <section class="grit-fest-intro" id="register">
-      <p class="eyebrow">October 2, 3, 4 · 2026</p>
-      <h2>camping | pedaling | clinics | workshops</h2>
-      <p class="lede">Community dinner | group rides | scavenger hunt | first-time mountain biker clinic</p>
-      <p class="grit-fest-location">Lake Leatherwood · Eureka Springs, AR</p>
-      <div class="grit-action-row">
-        <a class="btn primary" href="https://ticketbud.com/events/19c78cb6-642f-11f1-864b-42010a717015" target="_blank" rel="noopener noreferrer">Register Now</a>
-        <a class="btn" href="https://docs.google.com/forms/d/1AMmHatAgsMbrUIBYISpfhWc2ZTYjAmZZHYD1TtIZl0k/edit" target="_blank" rel="noopener noreferrer">Host a Workshop</a>
-        <a class="btn" href="https://docs.google.com/forms/d/1Ck9ixPL-hYF2EHjZeRo4BOleRbq9GBfnb5mnCHOlkXI/edit" target="_blank" rel="noopener noreferrer">Volunteer</a>
-      </div>
-    </section>
-
-    <section class="grit-quick-facts" aria-label="Grit Fest quick facts">
-      <div>
-        <span>Where</span>
-        <strong>Lake Leatherwood</strong>
-        <p>Eureka Springs, Arkansas</p>
-      </div>
-      <div>
-        <span>When</span>
-        <strong>Oct 2-4, 2026</strong>
-        <p>Friday through Sunday</p>
-      </div>
-      <div>
-        <span>What</span>
-        <strong>Queer bike summer camp</strong>
-        <p>Rides, clinics, workshops, camping, and dinner</p>
-      </div>
-      <div>
-        <span>Why</span>
-        <strong>Fund the work</strong>
-        <p>Supporting ABW programs and a bikepacking gear library</p>
-      </div>
-    </section>
-
-    <section class="grit-fest-schedule">
-      <div class="section-heading narrow">
-        <div>
-          <p class="eyebrow">Schedule</p>
-          <h2>Friday</h2>
-        </div>
-      </div>
-      <div class="grit-schedule-grid">
-        <article class="grit-schedule-item">
-          <h3>Group Rides</h3>
-          <p>Beginner rides on double track around Lake Leatherwood. Intermediate rides into downtown Eureka Springs.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Pop-Up Event</h3>
-          <p>Featuring an evening community gathering and social ride energy with local creatives and friends.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Variety Show</h3>
-          <p>Strut your stuff and vie for the title of International Ms. Mx. and Mr. Lake Leatherwood. Ceramic prizes are on offer.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="grit-fest-schedule">
-      <div class="section-heading narrow">
-        <h2>Saturday</h2>
-      </div>
-      <div class="grit-schedule-grid">
-        <article class="grit-schedule-item">
-          <h3>On-Bike Clinics</h3>
-          <p>Beginner, intermediate, and advanced options with low-pressure coaching.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Workshops</h3>
-          <p>Bikepacking talks, nature walks, arts &amp; crafts, used bike buyer’s guide, and first aid essentials.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Choose Your Own Adventure</h3>
-          <p>Shuttle laps, lake time, creative workshops, and community hangouts around the property.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Community Dinner</h3>
-          <p>Break bread and share a meal with friends new and old.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Raffle</h3>
-          <p>Prizes from Horseshoe Canyon, Chumba, Parsec, Silca Velo, Stan’s, Hunt Wheels, local artisans, Spurcycle, Underbrush Books, Transit Bags, Type 2 Gear, and more.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>Group Run &amp; Food Trucks</h3>
-          <p>Community movement, food, and an easygoing social rhythm throughout the day.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="grit-fest-schedule">
-      <div class="section-heading narrow">
-        <h2>Sunday</h2>
-      </div>
-      <div class="grit-schedule-grid">
-        <article class="grit-schedule-item">
-          <h3>~15 Mile Group Ride</h3>
-          <p>Mostly gravel and pavement with a manageable climb profile and rewarding views.</p>
-        </article>
-        <article class="grit-schedule-item">
-          <h3>~30 Mile Group Ride</h3>
-          <p>Gravel, singletrack, and pavement with climbing, trail riding, and powerline cut views. No-drop group with room to ride fast if you want.</p>
-        </article>
-      </div>
-      <p class="schedule-note">Schedule is tentative and subject to change.</p>
-    </section>
-
-    <section class="grit-fest-pricing">
-      <h2>Pricing &amp; Access</h2>
-      <p>Assess your need level and honestly pay what you can. If everyone contributes when they are able, we can keep this financially accessible to everyone. Campsites are included with registration.</p>
-      <p><a class="btn primary" href="https://ticketbud.com/events/19c78cb6-642f-11f1-864b-42010a717015" target="_blank" rel="noopener noreferrer">View Registration &amp; Pricing</a></p>
-    </section>
-
-    <section class="grit-fest-links">
-      <h2>More Ways to Join</h2>
-      <div class="grit-cta-grid">
-        <a class="btn" href="https://docs.google.com/forms/d/1AMmHatAgsMbrUIBYISpfhWc2ZTYjAmZZHYD1TtIZl0k/edit" target="_blank" rel="noopener noreferrer">I Want to Host a Workshop or Activity</a>
-        <a class="btn" href="https://docs.google.com/forms/d/1Ck9ixPL-hYF2EHjZeRo4BOleRbq9GBfnb5mnCHOlkXI/edit" target="_blank" rel="noopener noreferrer">I Want to Volunteer</a>
-        <a class="btn" href="https://docs.google.com/forms/d/1EzKnHs7JBTntF-GWAGsUW9LIJYDSptCkFherle1dldw/edit" target="_blank" rel="noopener noreferrer">I Want a Booth at the Expo</a>
-        <a class="btn" href="https://forms.gle/Xf8o8gH6MDz5xvxJ8" target="_blank" rel="noopener noreferrer">Get Me to Grit! Carpooling Form</a>
-      </div>
-    </section>
-
-    <section class="faq-layout grit-fest-faq">
-      <div class="faq-heading">
-        <h2>FAQ</h2>
-      </div>
-      <div class="faq-grid">
-        <details class="faq-item">
-          <summary><span>What is this?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>This is a bike event in a park with friends. Everyone is invited, and the vibe is queer bike summer camp: expo, education, bike riding, a trail run, swimming, a scavenger hunt, and room to do everything or nothing.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>You're a non-profit. What are you fundraising for?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Grit Fest is a fundraiser for All Bikes Welcome. This year's goal is to develop a bikepacking gear library with the public library in Fayetteville. Gear donations like tents, bikepacking bags, sleeping bags, camp cookware, first aid kits, and bikes are encouraged.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>What about the Grit Fest I know and love?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>This version is cheaper, scrappier, and built to keep the heart of the event alive: community, bike joy, low-pressure learning, and time with friends old and new.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>Why?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Because access, belonging, and confidence on a bike matter. We want to build a weekend where more people feel welcome on bikes, on trails, and in community.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>The Venue</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Lake Leatherwood is a 1,600-acre park with downhill and cross-country mountain bike trails, showers, swimming, fishing, a playground, electric hookups, water, and access to the surrounding trails and gravel roads of Eureka Springs.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>The Accommodations</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>A campsite is included in your ticket. We have rented out almost the entire park, with large fields for camping plus designated sites available first come, first served.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>Food?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>We'll have food trucks on-site through the weekend, pancakes on Saturday morning, and a community meal in the evening. Plan to feed yourself otherwise.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>What bike should I bring?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Lake Leatherwood is a mountain bike park, so the trails are best on a mountain bike. The shortest Sunday rides are more accessible and could work on a hybrid or a bike with at least roughly 36mm tires. Mountain bikes will be available to demo for folks who want to try something different.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>What else should I bring?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Bring a helmet, water bottle, layers, camping gear, and your curiosity. The event is designed to be welcoming and accessible for a wide range of riders.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>Pets?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>Still not allowed.</p>
-        </details>
-        <details class="faq-item">
-          <summary><span>I'm a cis white dude...?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>We welcome all people. More than anything, we want the weekend to be a brave, welcoming, and accountable space for everyone who wants to participate.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="grit-bike-roll" aria-label="Bring any kind of bike">
-      <p>bring your hybrid</p>
-      <p>bring your klunker</p>
-      <p>bring your fancy plastic bike</p>
-      <p>bring your bespoke steel bike</p>
-      <p>bring your 26'er</p>
-      <p>bring your gravel bike</p>
-      <p>bring your strider</p>
-      <p>bring your 32'er</p>
-    </section>
+  <main id="main" tabindex="-1" class="container grit-guide-page">
+    <iframe id="grit-guide" data-welcome="/assets/grit-guide/welcome.html" title="Grit Fest digital guide — schedule, routes, workshops and maps"></iframe>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <p class="footer-quote">Hey Friend! <span aria-hidden="true">&lt;-&gt;</span> Let's play bikes!</p>
-      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home">
-        <img src="/assets/logos/alt-logo.svg" alt="" aria-hidden="true">
-      </a>
-      <form class="footer-newsletter" action="mailto:info@allbikeswelcome.org" method="post" enctype="text/plain">
-        <label class="sr-only" for="footer-newsletter-email">Email address</label>
-        <input id="footer-newsletter-email" name="email" type="email" placeholder="Email Address → ↵">
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="container footer-grid home-footer">
+      <a class="footer-logo" href="/" aria-label="All Bikes Welcome home"><img src="/assets/logos/alt-logo.svg" alt=""></a>
+      <div class="home-footer-info">
+        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>coming soon!</span></p>
+        <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
+      </div>
+      <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
+        <img src="/assets/images/a127.gif" alt="Red and black flags">
+        <img src="/assets/images/b14.png" alt="Year 2000 Y2K compliant">
+        <img src="/assets/images/e18.gif" alt="I support right to repair">
+        <img src="/assets/images/a42.png" alt="Trans rights now!">
+      </div>
     </div>
   </footer>
-  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/nav.js?v=20261217-14" defer></script>
+  <script src="/assets/js/grit-guide-frame.js?v=20261225-2" defer></script>
 </body>
 </html>

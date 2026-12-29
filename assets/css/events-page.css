@@ -1,0 +1,152 @@
+body.site-contained.events-refresh main#main{display:block;padding:0;margin:0 auto;gap:0;max-width:1000px;border:1px solid #777;border-top:0;box-sizing:border-box}
+#main .events-content{min-width:0}
+#main .events-calendar{padding:18px 9% 36px;box-sizing:border-box;background:transparent;border-block:1px solid #777}
+#main .events-calendar::before,#main .events-calendar::after{display:none}
+#main .events-eyebrow{margin:0;font:18px/1.2 "GT America Preview",Arial,sans-serif}
+#main .calendar-summary{align-items:center;justify-content:space-between;padding:0}
+#main .calendar-titlebar,#main .events-list-title{font:800 clamp(36px,4.5vw,58px)/1 "GT America Preview",Arial,sans-serif;letter-spacing:-.035em;margin:0;text-transform:uppercase}
+#main .calendar-titlebar{font-size:clamp(36px,4.5vw,50px)}
+#main .calendar-plus{font:700 clamp(36px,4.5vw,48px)/1 Arial,sans-serif}
+#main .calendar-wrap{max-width:none;margin:38px auto 0}
+#main .calendar-panel{container-type:inline-size}
+#main .calendar-month > span{
+  font-weight:500;
+  font-size:clamp(16px,calc(10cqw - 9px),45px);
+  line-height:1.25;
+  text-align:center;
+  background:linear-gradient(#fff225,#fff225) center 65% / 100% .38em no-repeat;
+}
+#main .day{aspect-ratio:1;min-height:0;padding:0}
+#main .day--active{position:relative}
+#main .calendar-thumb{position:absolute;inset:3%;width:94%;height:94%;object-fit:cover;border:0}
+#main .calendar-thumb + .day-number{position:absolute;top:3%;left:3%;width:auto;height:auto;padding:2px 4px;background:#fff225;color:#111;line-height:1.1}
+#main .day-number{font-size:14px;margin:0;align-items:center;justify-content:center}
+#main .events-expectations{display:block;background-color:transparent;padding:48px 7%;border-bottom:1px solid #777}
+#main .faq-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;align-items:center}
+#main .faq-heading h2{font-family:"GT America Preview",Arial,sans-serif;font-size:40px;line-height:1.15;padding:0;margin:0;transform:rotate(-7deg)}
+#main .faq-grid, #main .faq-item summary{font-family:"GT America Preview",Arial,sans-serif}
+#main .faq-grid{background-color:#fff;grid-column:auto;border:1px solid #222;padding:0;min-width:0}
+#main .faq-item summary{font-size:23px;padding:10px 12px}
+#main .faq-item :is(p,ul){
+  font:500 20px/1.4 'Crimson Pro Variable',Georgia,serif;
+  margin:0;
+  padding:2px clamp(16px,4vw,40px) 4px;
+}
+#main .faq-item :is(p,ul):last-child{padding-bottom:.8rem}
+#main .faq-item ul{padding-left:calc(clamp(16px,4vw,40px) + 1.2em);list-style:disc}
+#main .faq-item li + li{margin-top:4px}
+#main .faq-item[open] .faq-plus{font-size:32px;line-height:.75}
+#main .event-card__meta div:has(dd a){max-width:234px}
+#main .upcoming-events{margin:0;padding:0;max-width:none}
+#main .events-filter-band{background:transparent;padding:22px max(5%,calc((100% - 700.36px)/2)) 24px;border-bottom:1px solid #777}
+#main .events-filter-band h2{text-transform:none;text-align:center;font:700 50px/1.1 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+#main .event-filters{max-width:700.36px;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 auto}
+#main .event-filters button{font-size:clamp(18px,3vw,25px);max-width:100%;white-space:normal;padding:7px 12px}
+#main .event-filter-status{font-size:14px;margin:12px 0 0}
+#main .events-list-title{padding:24px 9% 0;color:#111}
+#main .events-list{margin:0;padding:0;gap:0}
+#main .event-card{--detail-gap:.35rem;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.7fr) minmax(0,1fr);gap:10px 20px;background:#fff;border:0;padding:24px 5%}
+#main .event-card:nth-child(odd of .event-card:not([hidden])){background-color:#eee}
+#main .event-card__image{grid-column:1;grid-row:1 / span 5;aspect-ratio:1.15;min-height:0;margin:12px 0 0;background-size:cover}
+#main .event-card__content,#main .event-card__heading{display:contents}
+#main .event-card:nth-child(n) .event-card__heading h3{background:transparent;grid-column:2 / -1;grid-row:1;justify-self:start;text-align:left;border:0;font-weight:600;color:#373737;width:fit-content;max-width:100%;margin:0;padding:3px 0;font-size:25px;line-height:1.1;box-sizing:border-box}
+#main .event-card__date{grid-column:2;grid-row:2;margin:0;padding:0}
+#main .event-card__date,#main .event-card__time-row,#main .event-card__time,#main .event-card__meta div{font-weight:400;font-size:19px;line-height:1.2;color:#111}
+#main .event-card__time-row{grid-column:2;grid-row:3;align-self:start;padding:0;margin:0}
+#main .event-card__actions{grid-column:2;grid-row:5;margin-bottom:12.2px;gap:4px;align-self:start;padding:0}
+#main .event-card__actions a{font-size:15px;padding:5px}
+#main .event-card__actions a[download]{font-size:15px}
+#main .event-card__meta{grid-column:2;grid-row:4;margin:0;padding:0;display:block;min-width:0;align-self:start}
+#main .event-card__meta div{display:block;overflow-wrap:anywhere;margin:0;padding:0}
+#main .event-card__meta div+div{margin-top:var(--detail-gap)}
+#main .event-card__meta div dt,#main .event-card__meta div dd{display:inline;white-space:normal;overflow-wrap:anywhere;font:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+#main .event-card__summary-block{grid-column:3;grid-row:2 / span 4;align-self:start;min-width:0;overflow-wrap:anywhere;margin:0;padding:0}
+#main .event-card__meta dd{margin:0 0 0 .2em}
+#main .event-card__summary{margin:0;font-size:18px;line-height:1.4}
+#main .event-card__category{font-size:20px}
+#main .event-card,#main .event-card *{font-family:"GT America Preview",Arial,sans-serif}
+#main .calendar-nav{
+  width:clamp(38px,10cqw,62.59px);
+  height:clamp(38px,10cqw,62.59px);
+}
+#main .calendar-nav::before{
+  content:"";
+  width:100%;
+  height:100%;
+  background:url("/assets/images/calendar%20arrow%20.svg") center / contain no-repeat;
+}
+#main .calendar-nav--prev::before{transform:rotate(-14deg) scaleX(-1)}
+@media(min-width:801px){
+ #main .calendar-summary{margin-bottom:-15px}
+ #main .calendar-panel{margin-top:-20px}
+ #main .event-card{row-gap:var(--detail-gap);grid-template-rows:repeat(4,max-content) 1fr;grid-template-columns:min(34.775%,312.34px) repeat(2,minmax(0,1fr))}
+ #main .event-card:nth-child(n) .event-card__heading h3{font-size:clamp(32px,4vw,45px);margin-bottom:10px}
+ #main .event-card__actions{margin-top:8px}
+
+}
+#main .event-card__meta .location-short{display:none}
+@media(max-width:800px){
+ #main .faq-item .ride-return{display:block}
+ #main .events-list-title{padding-block:15px}
+ #main .faq-layout:has(.faq-item[open]){grid-template-columns:minmax(0,1fr)}
+ #main .faq-layout:has(.faq-item[open]) .faq-heading{display:none}
+ #main .faq-item summary + p{padding-top:10px}
+ #main .faq-item :is(p,ul):last-child{padding-bottom:1.3rem}
+ #main .event-card__meta .location-full{display:none}
+ #main .event-card__meta .location-short{display:inline}
+ #main .event-card__meta div dd a{font-size:18px}
+ #main .faq-layout{grid-template-columns:110px minmax(0,1fr);gap:22px}
+ #main .faq-heading h2{font-size:30px}
+ #main .faq-item summary{font-size:18px;padding:8px}
+ #main .events-expectations{padding:36px 6%}
+ #main .events-filter-band h2{font-size:34px}
+ #main .event-card{background-image:radial-gradient(rgb(0 0 0 / .16) .45px,transparent .6px);background-size:3px 3px;grid-template-columns:110px minmax(0,1fr);gap:var(--detail-gap) 12px}
+ #main .event-card:nth-child(n) .event-card__heading h3{grid-column:2;font-size:24px;color:#000}
+ #main .event-card__summary-block{grid-column:1 / -1;grid-row:6}
+}
+@media(max-width:560px){
+ #main .events-list-title{padding-inline:6%}
+ #main .events-calendar{padding:22px 6% 26px}
+ #main .calendar-wrap{margin-top:24px}
+ #main .events-filter-band{padding:24px 6%}
+ #main .event-card{--thumb-width:110px;grid-template-columns:var(--thumb-width) minmax(0,1fr);grid-template-rows:repeat(3,max-content) 1fr}
+ #main .event-card__image{grid-row:1 / 5;align-self:start}
+ #main .event-card__actions{grid-column:1;grid-row:1 / 5;display:grid;grid-template-columns:100%;margin:calc(var(--thumb-width) / 1.15 + 24px) 0 0}
+ #main .event-card__actions a{white-space:normal;text-align:center;min-height:32px;box-sizing:border-box}
+ #main .event-card__summary-block{grid-row:5}
+ #main .event-card__summary{font-size:16px}
+}
+
+#main .calendar-grid,#main .calendar-days{border:1px solid #494948;gap:0;box-sizing:border-box}
+#main .calendar-days{margin:0;border-bottom:0}
+#main .calendar-days span{font-size:16px;text-transform:none}
+#main .calendar-days span::before{content:none}
+#main .calendar-grid .day{box-sizing:border-box;border:0;position:relative}
+#main .day:not(:nth-child(7n))::after,#main .day:nth-child(n+8)::before{content:"";position:absolute;pointer-events:none;background:#777}
+#main .day:not(:nth-child(7n))::after{right:0;top:25%;bottom:25%;width:1px}
+#main .day:nth-child(n+8)::before{top:0;left:25%;right:25%;height:1px}
+/* The previous cell draws the left edge and the next week draws the bottom. */
+#main .calendar-grid .day--active::before,
+#main .calendar-grid .day--active::after,
+#main .calendar-grid .day:has(+ .day--active)::after,
+#main .calendar-grid .day--active + .day + .day + .day + .day + .day + .day + .day::before{content:none}
+#main .event-card__meta div dt,#main .event-card strong{font-weight:700}
+#main .event-card__time-row{display:block;width:fit-content}
+#main .event-card__time{display:inline}
+@media(max-width:620px){
+  #main .calendar-grid .day--active{background:#fbb7ce;display:grid;place-items:center}
+  #main .calendar-thumb{display:none}
+  #main .day--active .day-number{position:static;background:none;padding:0;color:#111;font-weight:700}
+  #main .calendar-days span{font-size:0}
+  #main .calendar-days span::before{content:attr(data-mobile);font-size:14px}
+}
+
+@media(min-width:801px) and (hover:hover){
+  #main .event-card:nth-child(n) .event-card__heading h3:hover{color:#171710}
+}
+.calendar-event-preview__description{
+  font:400 15px/1.35 "GT America Preview",Arial,sans-serif;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#main .event-card__meta dd a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.12em}
