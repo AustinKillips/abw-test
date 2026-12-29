@@ -408,7 +408,12 @@ body.home-template .shop-live {
     margin-inline: -16px 0;
     border-block: 1px dashed #111;
   }
-  body.home-template .template-left #newsletter-signup { padding-inline: 19px; }
+  body.home-template .template-left #newsletter-signup {
+    margin-left: 9px;
+    /* Account for the sidebar inset and the form margin. */
+    width: calc(var(--sidebar-video) - 16px - 9px);
+    padding-inline: 19px 9px;
+  }
   body.home-template .template-left :is(button.template-newsletter, #newsletter-signup) {
     margin-block: 10px 0;
   }
