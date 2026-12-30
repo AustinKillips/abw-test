@@ -1,0 +1,25 @@
+{
+  "status": "<h2 class=\"shop-heading\">we are:</h2>\n        <p class=\"shop-live\" role=\"status\" aria-atomic=\"true\">Shop hours</p>",
+  "schedule": "<div class=\"shop-schedule\">\n            <button class=\"hours-toggle\" type=\"button\" hidden aria-expanded=\"false\" aria-controls=\"weekly-hours\">\n              <div>HOURS</div>\n              <div>(tap)</div>\n            </button>\n            <div id=\"weekly-hours\">\n              <p class=\"shop-days\">Wednesday - Saturday</p>\n              <p class=\"shop-day shop-day--start\">Wednesday</p>\n              <p class=\"shop-times\"><time datetime=\"11:00\" aria-label=\"11 am\">11<span class=\"minutes\">:00</span><small>am</small></time><span class=\"hours-dash\">to</span><time datetime=\"19:00\" aria-label=\"7 pm\">7<span class=\"minutes\">:00</span><small>pm</small></time></p>\n              <p class=\"shop-day shop-day--end\">Saturday</p>\n            </div>\n          </div>",
+  "profile": "<article class=\"about-profile about-profile--ian\">\n            <img src=\"../assets/images/ian-henriksen.png\" alt=\"Ian Henriksen jumping his bike during a race\" loading=\"lazy\">\n            <div class=\"about-profile__copy\">\n              <h3>Ian Henriksen <span>(He/Him)</span></h3>\n              <p class=\"about-role\">Shop Manager</p>\n              <p class=\"about-bio\">Ian grew up wrenching in his family's bike shop and never stopped honing his skills. He brings a lifetime of experience fixing bicycles of all varieties in addition to extensive suspension service knowledge. When he's not printing specialized tools or turning the parking lot into a trials course, he can be found pedaling off the beaten path.</p>\n              <a class=\"about-email\" href=\"mailto:ian@example.com\" title=\"Placeholder email address\">email Ian</a>\n            </div>\n          </article>",
+  "stand": "available every day that we are open!",
+  "estimate": "<br>Estimates are always <span data-hand-set>free</span>.",
+  "prices": {
+    "Tire install": "$15",
+    "Tubeless install": "$30",
+    "Derailleur adjustment": "$20",
+    "Brake adjustment": "$20",
+    "Bartape wrap": "$30",
+    "Wheel true": "$35",
+    "Wheel build": "$55",
+    "Brake bleed": "$40",
+    "Chain install": "$15",
+    "Mid-Season Service": "$50",
+    "Full-Season Service": "$140",
+    "Flat Fix": "$20",
+    "Safety Check": "Free",
+    "Seasonal Tune-Up": "$100",
+    "Annual Tune-Up": "$180",
+    "Full Overhaul": "$350"
+  }
+}

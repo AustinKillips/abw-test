@@ -5,8 +5,10 @@
   });
 
   const hoursToggle = document.querySelector('.hours-toggle');
+  const schedule = document.getElementById('weekly-hours');
+  const pending = schedule.classList.contains('schedule-pending');
   hoursToggle.hidden = false;
-  document.getElementById('weekly-hours').addEventListener('click', () => {
+  schedule.addEventListener('click', () => {
     if (hoursToggle.getAttribute('aria-expanded') === 'true') hoursToggle.click();
   });
   hoursToggle.addEventListener('click', () => {
@@ -27,10 +29,6 @@
   placeAddress();
   desktop.addEventListener('change', placeAddress);
 
-  const clock = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', hourCycle: 'h23'
-  });
-
   const toggle = document.createElement('button');
   toggle.type = 'button';
   const smile = document.createElement('span');
@@ -46,7 +44,8 @@
   let next;
   function showNext(enabled) {
     if (enabled) {
-      toggle.replaceChildren(next + ' ', smile);
+      if (!pending) toggle.replaceChildren(next + ' ', smile);
+      else toggle.textContent = next;
     } else {
       inactive.textContent = isOpen ? 'closed' : 'open';
       active.textContent = isOpen ? 'open' : 'closed';
@@ -56,6 +55,33 @@
     panel.toggleAttribute('data-long', enabled);
   }
   toggle.addEventListener('click', () => showNext(toggle.getAttribute('aria-pressed') !== 'true'));
+
+  if (pending) {
+    isOpen = false;
+    showNext(false);
+    panel.replaceChildren(toggle);
+    const opening = Date.UTC(2027, 5, 1);
+    const localDate = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric'
+    });
+    function updateCountdown() {
+      const parts = Object.fromEntries(localDate.formatToParts(new Date()).map(p => [p.type, p.value]));
+      // Compare calendar days so the spring clock change doesn't affect the count.
+      const days = (opening - Date.UTC(parts.year, parts.month - 1, parts.day)) / 86400000;
+      const label = days > 0 ? 'opening in ' + days + (days === 1 ? ' day !' : ' days !')
+        : days === 0 ? 'opening today !' : 'hours - coming soon';
+      if (next === label) return;
+      next = label;
+      if (toggle.getAttribute('aria-pressed') === 'true') showNext(true);
+    }
+    updateCountdown();
+    document.addEventListener('visibilitychange', updateCountdown);
+    setInterval(updateCountdown, 60000);
+    return;
+  }
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', hourCycle: 'h23'
+  });
 
   function update() {
     const { weekday, hour } = Object.fromEntries(

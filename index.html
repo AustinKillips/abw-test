@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" href="./assets/logos/abw-icon.png">
   <link rel="apple-touch-icon" href="./assets/logos/abw-icon.png">
   <link rel="stylesheet" href="./assets/css/grit.css?v=20261229-23">
-  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261229-22">
+  <link rel="stylesheet" href="./assets/css/home-mosaic.css?v=20261229-28">
 </head>
 <body class="site-contained home-template">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,8 +84,8 @@
             <span class="intro-community">community</span>
             <span class="intro-space">space</span>
           </h1>
-        <h2 class="shop-heading">we are:</h2>
-        <p class="shop-live" role="status" aria-atomic="true">Shop hours</p>
+        <!-- launch:status --><h2 class="shop-heading">we are:</h2>
+        <p class="shop-live" role="status" aria-atomic="true">closed today</p><!-- /launch -->
         <div class="hero-photo hero-photo-large">
           <video class="hero-video" preload="none" muted loop playsinline aria-hidden="true" poster="./assets/images/abw-header-poster.jpg">
             <!-- Pre-cropped around the 52% mobile focal point to reduce video decoding. -->
@@ -94,18 +94,12 @@
           </video>
         </div>
         <div role="group" class="shop-hours" aria-label="Shop hours">
-          <div class="shop-schedule">
+          <!-- launch:schedule --><div class="shop-schedule">
             <button class="hours-toggle" type="button" hidden aria-expanded="false" aria-controls="weekly-hours">
               <div>HOURS</div>
               <div>(tap)</div>
             </button>
-            <div id="weekly-hours">
-              <p class="shop-days">Wednesday - Saturday</p>
-              <p class="shop-day shop-day--start">Wednesday</p>
-              <p class="shop-times"><time datetime="11:00" aria-label="11 am">11<span class="minutes">:00</span><small>am</small></time><span class="hours-dash">to</span><time datetime="19:00" aria-label="7 pm">7<span class="minutes">:00</span><small>pm</small></time></p>
-              <p class="shop-day shop-day--end">Saturday</p>
-            </div>
-          </div>
+            <div id="weekly-hours" class="schedule-pending">hours - <mark>coming soon</mark></div></div><!-- /launch -->
           <a class="shop-address" href="https://www.google.com/maps/search/?api=1&amp;query=1107+S+School+Ave+Fayetteville+AR+72701"><span class="shop-marker" data-hand-set aria-hidden="true">&#x16861;</span><span class="shop-text"><span class="shop-number">1107</span> S School Ave<br>Fayetteville, AR</span></a>
         </div>
         <button class="sidebar-smile" type="button" aria-label="Show Hi!" aria-pressed="false">
@@ -202,7 +196,7 @@
     <div class="container footer-grid home-footer">
       <a class="footer-logo" href="./" aria-label="All Bikes Welcome home"><img src="./assets/logos/alt-logo.svg" alt=""></a>
       <div class="home-footer-info">
-        <p><span>1107 S School Ave,<br>Fayetteville, AR 72701</span><span>phone number<br>coming soon!</span><span>Hours:<br>Wed–Sat, 11am–7pm</span></p>
+        <p><span><a style="color:inherit" href="https://www.google.com/maps/search/?api=1&amp;query=1107+S+School+Ave+Fayetteville+AR+72701">1107 S School Ave,<br>Fayetteville, AR 72701</a></span><span>phone number<br>coming soon!</span><span>hours -<br>coming soon</span></p>
         <small>All Bikes Welcome is a registered 501(c)(3). All gifts are tax deductible</small>
       </div>
       <div class="home-footer-blinkies" role="group" aria-label="Community web badges">
@@ -213,10 +207,10 @@
       </div>
     </div>
   </footer>
-  <script src="./assets/js/shop-hours.js?v=20261229-20" defer></script>
+  <script src="./assets/js/shop-hours.js?v=20261229-28" defer></script>
   <script src="./assets/js/nav.js?v=20261229-21" defer></script>
   <script src="./assets/js/newsletter.js?v=20261229-11" defer></script>
-  <script src="./assets/js/grit-fest.js" defer></script>
+  <script src="./assets/js/grit-fest.js?v=20261229-29" defer></script>
   <script src="./assets/js/home-events.js?v=20261228-35" defer></script>
 </body>
 </html>

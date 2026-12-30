@@ -627,3 +627,21 @@ body.home-template .shop-live {
 .newsletter-mark b {left:11%;transform:scaleX(.55)}
 .newsletter-mark b:first-child {top:-3%;font-size:55.385cqw;margin-top:13.846cqw}
 .newsletter-mark b:last-child {top:39%;font-size:53.308cqw;transform:scaleX(.52)}
+
+#weekly-hours.schedule-pending {
+  display:block;
+  text-align:center;
+  padding-inline:0;
+}
+.schedule-pending mark { background:#fff225; }
+@media(min-width:621px){
+  /* Include the newsletter’s 10px top margin in the lower gap. */
+  #weekly-hours.schedule-pending { margin-top:0; padding-block:17px 7px; }
+}
+@media(max-width:620px){
+  #weekly-hours.schedule-pending {
+    display:grid;
+    gap:4px;
+    font-size:12.4cqw;
+  }
+}
