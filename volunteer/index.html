@@ -76,10 +76,13 @@
   </header>
   <main id="main" tabindex="-1" class="container volunteer">
     <h1>Volunteer</h1>
-    <form action="https://formsubmit.co/info@gritfestival.com" method="post">
-      <input type="hidden" name="_subject" value="All Bikes Welcome volunteer signup">
+    <form action="https://api.web3forms.com/submit" method="post">
+      <!-- Public Web3Forms access key for info@gritfestival.com -->
+      <input type="hidden" name="access_key" value="f4f23e52-4292-4b59-98b8-de53fb47c170">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" style="display:none">
+      <input type="hidden" name="subject" value="All Bikes Welcome volunteer signup">
       <p>Want to lend a hand at the shop or help with rides and events? Tell us a little about yourself.</p>
-      <label>Name<input name="Name" autocomplete="name" maxlength="80" required></label>
+      <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
       <fieldset>
         <legend>How would you like to help?</legend>
@@ -90,8 +93,8 @@
       </fieldset>
       <label>Other interests or details (optional)<textarea name="Details" rows="3" maxlength="500"></textarea></label>
       <label>Availability (optional)<input name="Availability" maxlength="120"></label>
-      <button type="submit">Send volunteer form</button>
-      <small>FormSubmit forwards your answers to our team. You can also email <a href="mailto:info@gritfestival.com">info@gritfestival.com</a> directly.</small>
+      <button type="submit" disabled>Send volunteer form</button>
+      <small role="status"><span data-form-note>Online signup is currently unavailable. Please email</span> <a href="mailto:info@gritfestival.com">info@gritfestival.com</a> directly.</small>
     </form>
   </main>
   <footer class="site-footer">
@@ -109,6 +112,7 @@
       </div>
     </div>
   </footer>
+  <script src="../assets/js/volunteer.js" defer></script>
   <script src="../assets/js/nav.js?v=20261229-21" defer></script>
 </body>
 </html>
