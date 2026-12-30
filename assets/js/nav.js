@@ -62,32 +62,6 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
-  applyHandSetHeadings();
-
-  document.querySelectorAll('.pending-social').forEach(function(button){
-    const [label, notice] = button.children;
-    let reset;
-    function showNotice(){
-      clearTimeout(reset);
-      label.hidden = true;
-      notice.hidden = false;
-    }
-    function restoreLabel(){
-      notice.hidden = true;
-      label.hidden = false;
-    }
-    button.addEventListener('pointerenter', function(event){
-      if (event.pointerType === 'mouse') showNotice();
-    });
-    button.addEventListener('pointerleave', function(event){
-      if (event.pointerType === 'mouse') restoreLabel();
-    });
-    button.addEventListener('click', function(){
-      showNotice();
-      reset = setTimeout(restoreLabel, 3000);
-    });
-  });
-
   function normalizePath(path){
     if (!path || path === '/') return '/';
     return path.replace(/\/index\.html$/, '/').replace(/\/$/, '') + '/';
@@ -179,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
       var footer = document.createElement('div');
       footer.className = 'mobile-menu-footer';
-      footer.innerHTML = '<div class="mobile-menu-contact"><a href="tel:+14725555555">call us</a><a href="mailto:info@allbikeswelcome.org">email us</a><div class="mobile-menu-socials"></div></div><div class="mobile-menu-badges" role="group" aria-label="Community web badges"></div>';
+      footer.innerHTML = '<div class="mobile-menu-contact"><button type="button" class="pending-social" aria-live="polite"><span>call us</span><span hidden>coming <span data-hand-set>soon</span></span></button><a href="mailto:info@allbikeswelcome.org">email us</a><div class="mobile-menu-socials"></div></div><div class="mobile-menu-badges" role="group" aria-label="Community web badges"></div>';
       var socials = footer.querySelector('.mobile-menu-socials');
       var instagram = header.querySelector('.instagram-link');
       if (instagram) socials.appendChild(instagram.cloneNode(true));
@@ -237,12 +211,39 @@ document.addEventListener('DOMContentLoaded', function(){
         if (wasOpen) btn.focus();
       }
       if (event.key === 'Tab' && nav && btn.getAttribute('aria-expanded') === 'true') {
-        var links = Array.from(nav.querySelectorAll('a[href]')).filter(function(link){return link.getClientRects().length;});
+        var links = Array.from(nav.querySelectorAll('a[href], button')).filter(function(link){return link.getClientRects().length;});
         var focusable = links.concat(btn);
         var index = focusable.indexOf(document.activeElement);
         event.preventDefault();
         focusable[(index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
       }
+    });
+  });
+
+  // Include the contact button inserted by the mobile menu.
+  applyHandSetHeadings();
+
+  document.querySelectorAll('.pending-social').forEach(function(button){
+    const [label, notice] = button.children;
+    let reset;
+    function showNotice(){
+      clearTimeout(reset);
+      label.hidden = true;
+      notice.hidden = false;
+    }
+    function restoreLabel(){
+      notice.hidden = true;
+      label.hidden = false;
+    }
+    button.addEventListener('pointerenter', function(event){
+      if (event.pointerType === 'mouse') showNotice();
+    });
+    button.addEventListener('pointerleave', function(event){
+      if (event.pointerType === 'mouse') restoreLabel();
+    });
+    button.addEventListener('click', function(){
+      showNotice();
+      reset = setTimeout(restoreLabel, 3000);
     });
   });
 });

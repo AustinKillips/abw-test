@@ -6,6 +6,9 @@
 
   const hoursToggle = document.querySelector('.hours-toggle');
   hoursToggle.hidden = false;
+  document.getElementById('weekly-hours').addEventListener('click', () => {
+    if (hoursToggle.getAttribute('aria-expanded') === 'true') hoursToggle.click();
+  });
   hoursToggle.addEventListener('click', () => {
     const expanded = hoursToggle.getAttribute('aria-expanded') === 'true';
     hoursToggle.setAttribute('aria-expanded', String(!expanded));

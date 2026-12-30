@@ -24,7 +24,7 @@ body.home-template .shop-live {
 .shop-live .shop-inactive { color: #777; text-decoration: line-through; margin-right: .2em; }
 .shop-live mark { color: #111; background: #fff225; padding-inline: .12em; }
 .shop-live button { width: 100%; min-height: 44px; }
-.shop-heading, .shop-days .day-separator, .shop-times .minutes { display: none; }
+.shop-heading, .shop-day, .shop-times .minutes { display: none; }
 @media (min-width:621px) {
   .template-layout {
     /* Scale from the full 199px sidebar interior, keeping the status target 44px tall. */
@@ -89,13 +89,13 @@ body.home-template .shop-live {
     font: bold calc(16 * var(--rail-unit))/1.4 "GT America Preview", Arial, sans-serif;
   }
   .shop-hours .shop-days {
+    margin-left: -7px;
     font-size: 10.257cqw;
     line-height: 1.15;
     text-transform: none;
     transform: scaleX(.85);
     transform-origin: left;
   }
-  .shop-days .day-separator { display: inline; }
   .shop-times {
     font-size: 16.447cqw;
     line-height: .67;
@@ -134,10 +134,23 @@ body.home-template .shop-live {
     white-space:nowrap;
     color:#000;
   }
-  .shop-hours .shop-days { display:contents; font-size:26cqw; }
-  .shop-days span:first-child { transform:scaleX(.54); }
-  .shop-days span:last-child { grid-row:3; transform:scaleX(.615); }
+  .shop-hours .shop-days { display:none; }
+  .shop-hours .shop-day {
+    display:block;
+    font-size:26cqw;
+    line-height:1;
+    letter-spacing:-.04em;
+    text-transform:uppercase;
+  }
+  .shop-hours .shop-day--start { margin-left:-3px; transform:scaleX(.54); }
+  .shop-hours .shop-day--end { margin-left:-6px; transform:scaleX(.615); }
+  .hours-toggle[aria-expanded="true"] + #weekly-hours > p {
+    position:relative;
+    z-index:2;
+    cursor:pointer;
+  }
   .shop-hours .shop-times {
+    margin-left:-6px;
     display:flex;
     align-items:baseline;
     gap:.32em;
@@ -148,6 +161,7 @@ body.home-template .shop-live {
   .shop-times small { display:none; }
   .shop-times .minutes { display:inline; }
   .shop-times .hours-dash {
+    margin-inline:-6px;
     background:linear-gradient(#fff225,#fff225) center 60% / 92% 60% no-repeat;
   }
   .template-socials .pending-social:nth-child(3) { display: none; }

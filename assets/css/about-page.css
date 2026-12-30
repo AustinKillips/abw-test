@@ -69,7 +69,7 @@ body.site-contained main#main .about-story h1.about-logo{
 @media(max-width:520px){
  .about-story{--history-width:92%}
  .about-history{padding:16px}
- .about-story h1 img{width:min(100%,273.44px);margin-block:-64px -3px;position:relative;z-index:1}
+ .about-story h1 img{width:min(100%,273.44px);margin-block:-64px -1px;position:relative;z-index:1}
  .about-history h2 ~ p{max-width:285.39px}
  .about-story h1{font-size:7.08cqw;margin-bottom:0}
  .about-staff{grid-template-columns:1fr}
